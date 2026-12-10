@@ -494,7 +494,7 @@ public:
     uint16_t energyAtDistance(int n) const { return (reinterpret_cast<const ReportingFrame*>(bufferLastFrame))->rangeEnergy[n]; }
 
     /// <summary>
-    /// Returns the doppler map bin values 
+    /// Returns the doppler map bin value 
     /// </summary>
     /// <param name="row">row in the map (speed?) </param>
     /// <param name="col">column in the map (range?) </param>
@@ -502,6 +502,13 @@ public:
     /// <remarks>Should be called only whil the radar is working in DEBUGGING_MODE</remarks>
     uint32_t doppler(int i, int j) const { return (reinterpret_cast<const DebuggingFrame*>(bufferLastFrame))->doppler[i][j]; }
     
+    /// <summary>
+    /// Returns a pointer to the doppler map table 
+    /// </summary>
+    /// <returns>pointer to the doppler map 20x16 uint32_t</returns>
+    /// <remarks>Should be called only while the radar is working in DEBUGGING_MODE</remarks>
+    const uint32_t * dopplerTable() const { return &(reinterpret_cast<const DebuggingFrame*>(bufferLastFrame)->doppler[0][0]); }
+
     /// <summary>
     /// Returns the length in bytes of th last received frame
     /// </summary>

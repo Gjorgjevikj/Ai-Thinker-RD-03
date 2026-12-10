@@ -147,17 +147,18 @@ void setup()
     radar.setInterCommandDelay(100);
 
 
-    //Serial.printf("sizeof(ReportingFrame)=%d\n", sizeof(HLK_LD2410::ReportingFrame));
-    //Serial.printf("sizeof(EngineeringFrame)=%d\n", sizeof(HLK_LD2410::EngineeringFrame));
+    delay(500);
+    Serial.println("\nRadar sensor Ai-Thinker RD-03 test");
+    delay(2000);
+
+    radar.enableConfigMode();
+    radar.setSystemMode(AiThinker_RD_03::OPERATING_MODE);
 
     long int dd, nd, x;
 
     // Firmware
     const char* firmvareVersion = radar.getFirmwareVersion();
     uint16_t bufferSize, protocolVersion = radar.getProtocolVersion(bufferSize);
-    delay(500);
-    Serial.println("\nRadar sensor Ai-Thinker RD-03 test");
-    delay(2000);
     Serial.print("firmware ");
     Serial.print(firmvareVersion);
     if (protocolVersion)
@@ -168,6 +169,9 @@ void setup()
         Serial.println(bufferSize);
     }
     delay(200);
+
+    radar.disableConfigMode();
+
 
 #ifdef TEST_SETTING_F
 
@@ -311,6 +315,7 @@ void setup()
         delay(2500);
         */
 
+    /*
     Serial.print("Setting mode to "); //ascii
 #if defined(OPR_MODE)
     Serial.print("OPERATING_MODE "); //ascii
@@ -332,6 +337,8 @@ void setup()
         Serial.println("sucess.");
 #endif    
     delay(500);
+    */
+
 
     /*
     Serial.println();
@@ -478,12 +485,17 @@ void loop()
                 {
                     for (int j = 0; j < 16; j++)
                     {
-                        if (radar.doppler(i, j) > 100000UL)
+                        //if (radar.doppler(i, j) > 100000UL)
+                        //    line[j] = '#';
+                        //else if (radar.doppler(i, j) > 10000UL)
+                        //    line[j] = '+';
+                        //else if (radar.doppler(i, j) > 1000UL)
+                        if ((radar.dopplerTable())[i*16+j] > 100000UL)
                             line[j] = '#';
-                        else if (radar.doppler(i, j) > 10000UL)
+                        else if ((radar.dopplerTable())[i * 16 + j] > 10000UL)
                             line[j] = '+';
-                        else if (radar.doppler(i, j) > 1000UL)
-                            line[j] = '.';
+                        else if ((radar.dopplerTable())[i * 16 + j] > 1000UL)
+                        line[j] = '.';
                         else
                             line[j] = ' ';
                     }
