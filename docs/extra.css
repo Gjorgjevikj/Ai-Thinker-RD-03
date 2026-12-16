@@ -1,0 +1,2 @@
+/* added to the Doxygen style: pictures not wider than the page or the table cell */
+.contents img { max-width: 100%; }

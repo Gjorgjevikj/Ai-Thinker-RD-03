@@ -6,3 +6,8 @@ __vm
 *.vcxproj
 *.vcxproj.filters 
 *.vcxproj.user
+test/test_runner*
+*.exe
+__pycache__/
+build/
+*.bin

@@ -1,0 +1,133 @@
+#######################################
+# Syntax Coloring Map For Ai-Thinker-RD-03
+#######################################
+
+#######################################
+# Datatypes (KEYWORD1)
+#######################################
+
+AiThinker_RD_03	KEYWORD1
+DataType	KEYWORD1
+SystemMode	KEYWORD1
+RadarCommand	KEYWORD1
+ParameterWord	KEYWORD1
+LogLevel	KEYWORD1
+REQframeCommand	KEYWORD1
+REQframeCommandWithValue	KEYWORD1
+REQframeSetParameter	KEYWORD1
+REQframeSetParameterSaved	KEYWORD1
+REQframeAutoThreshold	KEYWORD1
+ACKframeStart	KEYWORD1
+ACKframeEnableConfig	KEYWORD1
+ACKframeParameter	KEYWORD1
+ACKframeAutoThreshold	KEYWORD1
+ACKframeText	KEYWORD1
+ReportFrame	KEYWORD1
+MapFrame	KEYWORD1
+RadarParameters	KEYWORD1
+
+#######################################
+# Methods and Functions (KEYWORD2)
+#######################################
+
+ackMillis	KEYWORD2
+begin	KEYWORD2
+commandBufferSize	KEYWORD2
+dataMillis	KEYWORD2
+dataType	KEYWORD2
+dBToLinear	KEYWORD2
+disableConfigMode	KEYWORD2
+distance	KEYWORD2
+doppler	KEYWORD2
+dopplerTable	KEYWORD2
+dumpAckFrame	KEYWORD2
+dumpFrame	KEYWORD2
+enableConfigMode	KEYWORD2
+energyAtGate	KEYWORD2
+getFrameTimeOut	KEYWORD2
+getInterCommandDelay	KEYWORD2
+hasMapData	KEYWORD2
+hasReportData	KEYWORD2
+hasTargetData	KEYWORD2
+isInConfigMode	KEYWORD2
+lastAckReply	KEYWORD2
+lastAckStatus	KEYWORD2
+linearTodB	KEYWORD2
+logger	KEYWORD2
+logLevelSet	KEYWORD2
+newData	KEYWORD2
+persistent	KEYWORD2
+presence	KEYWORD2
+protocolVersion	KEYWORD2
+read	KEYWORD2
+reportGates	KEYWORD2
+reqAutoThresholdProgress	KEYWORD2
+reqFirmwareVersion	KEYWORD2
+reqHoldThreshold	KEYWORD2
+reqParameter	KEYWORD2
+reqParameters	KEYWORD2
+reqSerialNumber	KEYWORD2
+reqTriggerThreshold	KEYWORD2
+saveParameters	KEYWORD2
+sendRaw	KEYWORD2
+setDisappearDelay	KEYWORD2
+setFrameTimeOut	KEYWORD2
+setHoldThreshold	KEYWORD2
+setInterCommandDelay	KEYWORD2
+setLogger	KEYWORD2
+setMaxGate	KEYWORD2
+setMinFramesForDetection	KEYWORD2
+setMinFramesForDisappear	KEYWORD2
+setMinGate	KEYWORD2
+setParameter	KEYWORD2
+setPersistent	KEYWORD2
+setSystemMode	KEYWORD2
+setTriggerThreshold	KEYWORD2
+startAutoThreshold	KEYWORD2
+
+#######################################
+# Constants (LITERAL1)
+#######################################
+
+NO_DATA	LITERAL1
+NORMAL_DATA	LITERAL1
+REPORT_DATA	LITERAL1
+DEBUG_DATA	LITERAL1
+DEBUG_MODE	LITERAL1
+REPORT_MODE	LITERAL1
+NORMAL_MODE	LITERAL1
+READ_FIRMWARE_VERSION	LITERAL1
+SET_PARAMETER	LITERAL1
+READ_PARAMETER	LITERAL1
+START_AUTO_THRESHOLD	LITERAL1
+QUERY_AUTO_THRESHOLD	LITERAL1
+READ_SERIAL_NUMBER	LITERAL1
+SET_SYSTEM_PARAMETER	LITERAL1
+DISABLE_CONFIG_MODE	LITERAL1
+ENABLE_CONFIG_MODE	LITERAL1
+MIN_GATE	LITERAL1
+MAX_GATE	LITERAL1
+MIN_FRAMES_DETECT	LITERAL1
+MIN_FRAMES_DISAPPEAR	LITERAL1
+DISAPPEAR_DELAY	LITERAL1
+TRIGGER_THRESHOLD	LITERAL1
+HOLD_THRESHOLD	LITERAL1
+ABD	LITERAL1
+LOG_OFF	LITERAL1
+LOG_ERROR	LITERAL1
+LOG_WARN	LITERAL1
+LOG_INFO	LITERAL1
+LOG_DEBUG	LITERAL1
+LOG_FRAMES	LITERAL1
+LOG_VERBOSE	LITERAL1
+GATES	LITERAL1
+DOPPLER_BINS	LITERAL1
+GATE_CM	LITERAL1
+AI_THINKER_RD_03_VERSION	LITERAL1
+AI_THINKER_RD_03_VERSION_MAJOR	LITERAL1
+AI_THINKER_RD_03_VERSION_MINOR	LITERAL1
+AI_THINKER_RD_03_VERSION_PATCH	LITERAL1
+RD03_LOG_LEVEL	LITERAL1
+RD03_DEBUG_FRAMES	LITERAL1
+RD03_RING_SIZE	LITERAL1
+RD03_DEBUG_STREAM	LITERAL1
