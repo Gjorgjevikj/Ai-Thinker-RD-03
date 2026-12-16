@@ -1,0 +1,105 @@
+ACK timing test
+
+=== A. command session ===
+The radar is in command mode (no data), the commands follow one after another.
+
+1. ACK delay, 20 rounds, 200 ms between the commands
+command                 ACKs  failed   min ms   avg ms   max ms
+read firmware             20       0     5.45     6.26     6.82
+read max gate             20       0     5.10     5.97     6.47
+read serial number        20       0     5.73     6.53     7.35
+write disappear delay     20       0     4.80     5.61     6.15
+read trigger gate 3       20       0     5.15     5.92     6.45
+auto threshold query      20       0    32.15    68.47   108.70
+set mode Normal           20       0     4.77     5.68     6.13
+
+2. Shorter and shorter pause between the commands, 10 rounds each
+pause ms   ACKs  failed   avg ms   max ms  slowest command
+      50     70       0    14.26   115.03  auto threshold query  ok
+      30     70       0    10.08   106.06  auto threshold query  ok
+      20     70       0    16.77    95.00  auto threshold query  ok
+      10     70       0    10.25    58.26  auto threshold query  ok
+       5     70       0    15.63   189.05  auto threshold query  ok
+       2     70       0    14.12    82.95  auto threshold query  ok
+       1     70       0    15.63   189.01  auto threshold query  ok
+       0     70       0    14.12    82.91  auto threshold query  ok
+
+3. Verifying pause 0 ms and timeout 390 ms with the library functions, 20 rounds
+passed
+
+=== B. Normal mode ===
+The radar is sending data, only "open command mode" is measured.
+
+1. ACK delay, 60 times, waiting up to 400 ms
+command                 ACKs  failed   min ms   avg ms   max ms
+open command mode         60       0     5.09     6.01     8.92
+sent 60: acknowledged 60, ignored 0, no ACK in time 0
+timeout ms  acknowledged in time
+        10     60 of 60
+        20     60 of 60
+        50     60 of 60
+       100     60 of 60
+       150     60 of 60
+       200     60 of 60
+       300     60 of 60
+       400     60 of 60
+
+2. Verifying timeout 30 ms with enableConfigMode(), 20 times
+passed
+
+=== C. Report mode ===
+The radar is sending data, only "open command mode" is measured.
+
+1. ACK delay, 60 times, waiting up to 400 ms
+command                 ACKs  failed   min ms   avg ms   max ms
+open command mode         60       0     5.10     6.27    12.39
+sent 60: acknowledged 60, ignored 0, no ACK in time 0
+timeout ms  acknowledged in time
+        10     57 of 60
+        20     60 of 60
+        50     60 of 60
+       100     60 of 60
+       150     60 of 60
+       200     60 of 60
+       300     60 of 60
+       400     60 of 60
+
+2. Verifying timeout 30 ms with enableConfigMode(), 20 times
+passed
+
+=== D. Debug mode ===
+The radar is sending data, only "open command mode" is measured.
+
+1. ACK delay, 60 times, waiting up to 400 ms
+command                 ACKs  failed   min ms   avg ms   max ms
+open command mode         60       0     5.10    42.43   117.07
+sent 60: acknowledged 60, ignored 0, no ACK in time 0
+timeout ms  acknowledged in time
+        10     26 of 60
+        20     26 of 60
+        50     35 of 60
+       100     52 of 60
+       150     60 of 60
+       200     60 of 60
+       300     60 of 60
+       400     60 of 60
+
+2. Verifying timeout 240 ms with enableConfigMode(), 20 times
+passed
+
+=== Summary ===
+                        measured            ACK delay ms         lowest    suggested ms
+                        commands            avg      longest     pause ms  pause   timeout
+A. command session      in session          14.92       189.05            0      0      390
+B. Normal mode          open command mode    6.01         8.92            -      -       30
+C. Report mode          open command mode    6.27        12.39            -      -       30
+D. Debug mode           open command mode   42.43       117.07            -      -      240
+"open command mode" in B. Normal mode: 0 of 60 ignored, 0 without ACK in time
+"open command mode" in C. Report mode: 0 of 60 ignored, 0 without ACK in time
+"open command mode" in D. Debug mode: 0 of 60 ignored, 0 without ACK in time
+
+The library uses one timeout for all the commands, so take the longest one:
+    radar.setInterCommandDelay(0);
+    radar.setFrameTimeOut(390);
+The radar parameters are unchanged.
+Send 'r' to run the test again.
