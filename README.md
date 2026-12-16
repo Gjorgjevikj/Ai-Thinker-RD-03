@@ -15,6 +15,8 @@ The library covers both sides of the serial protocol:
 
 The [`radar_web`](#web-interface) example does both in the browser: it shows the live data and changes the settings on a web page hosted on the ESP32 itself.
 
+The complete API is described in the [online documentation](https://gjorgjevikj.github.io/Ai-Thinker-RD-03/).
+
 | Ai-Thinker Rd-03, front and back | Pins |
 |:---:|:---:|
 | ![Ai-Thinker Rd-03 module, front and back](extras/rd03-front-back.png) | ![Ai-Thinker Rd-03 pins: OT2, RX, OT1, GND, 3V3](extras/20230816095915_36419.png) |
@@ -432,7 +434,7 @@ The levels are described at the beginning of [Ai-Thinker-RD-03.h](https://github
 <a name="api-summary"></a>
 ## API summary
 
-All the types and constants belong to the class, for example `AiThinker_RD_03::REPORT_MODE`. The full description of every function is in [Ai-Thinker-RD-03.h](https://github.com/Gjorgjevikj/Ai-Thinker-RD-03/blob/main/src/Ai-Thinker-RD-03.h) and in the Doxygen documentation in the `docs` folder (open `docs/index.html`).
+All the types and constants belong to the class, for example `AiThinker_RD_03::REPORT_MODE`. The full description of every function is in [Ai-Thinker-RD-03.h](https://github.com/Gjorgjevikj/Ai-Thinker-RD-03/blob/main/src/Ai-Thinker-RD-03.h) and in the [online documentation](https://gjorgjevikj.github.io/Ai-Thinker-RD-03/) (made with Doxygen from the `docs` folder).
 
 ### Setup and reading
 
