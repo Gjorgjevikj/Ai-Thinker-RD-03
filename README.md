@@ -82,9 +82,17 @@ Version 1.0.0 is a **complete rewrite**. The API of 0.7.0 is removed, so sketche
 
 The library needs the [ESP32 board package](https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html) and no other libraries. Only the `radar_web` example needs two more, see [Examples](#examples).
 
-**Arduino IDE, Library Manager:** open *Tools > Manage Libraries...*, search for `Ai-Thinker-RD-03` and click *Install*. An installed older version is updated there too (*Update*). If it is not listed, use the ZIP file.
+The library is in the official Arduino Library Manager, which is the recommended way to install it.
 
-**Arduino IDE, ZIP file:** on the GitHub page choose *Code > Download ZIP*, then in the IDE *Sketch > Include Library > Add .ZIP Library...*
+**Arduino IDE, Library Manager:** open *Tools > Manage Libraries...* (or the library icon on the left), search for `Ai-Thinker-RD-03` and click *Install*. When a new version is released, the IDE offers it there as an update (*Update*).
+
+**arduino-cli:**
+
+```
+arduino-cli lib install "Ai-Thinker-RD-03"
+```
+
+**Arduino IDE, ZIP file:** download the ZIP of a version from the [Releases](https://github.com/Gjorgjevikj/Ai-Thinker-RD-03/releases) page (or *Code > Download ZIP* for the latest development state), then in the IDE choose *Sketch > Include Library > Add .ZIP Library...* A library installed this way is not updated by the Library Manager.
 
 **Git:** clone it into the `libraries` folder of your sketchbook:
 
@@ -95,8 +103,10 @@ git clone https://github.com/Gjorgjevikj/Ai-Thinker-RD-03.git
 **PlatformIO:** add it to `platformio.ini`:
 
 ```
-lib_deps = https://github.com/Gjorgjevikj/Ai-Thinker-RD-03.git
+lib_deps = https://github.com/Gjorgjevikj/Ai-Thinker-RD-03.git#v1.0.0
 ```
+
+Leave out `#v1.0.0` to get the latest state of the `main` branch.
 
 After the installation the examples are in *File > Examples > Ai-Thinker-RD-03*.
 

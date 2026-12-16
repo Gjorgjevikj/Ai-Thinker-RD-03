@@ -143,13 +143,17 @@ What is new in 1.0.0</h1>
 <h1><a class="anchor" id="autotoc_md6"></a>
 Installation</h1>
 <p >The library needs the <a href="https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html">ESP32 board package</a> and no other libraries. Only the <code>radar_web</code> example needs two more, see <a class="el" href="index.html#examples">Examples</a>.</p>
-<p ><b>Arduino IDE, Library Manager:</b> open <em>Tools &gt; Manage Libraries...</em>, search for <code>Ai-Thinker-RD-03</code> and click <em>Install</em>. An installed older version is updated there too (<em>Update</em>). If it is not listed, use the ZIP file.</p>
-<p ><b>Arduino IDE, ZIP file:</b> on the GitHub page choose <em>Code &gt; Download ZIP</em>, then in the IDE <em>Sketch &gt; Include Library &gt; Add .ZIP Library...</em></p>
+<p >The library is in the official Arduino Library Manager, which is the recommended way to install it.</p>
+<p ><b>Arduino IDE, Library Manager:</b> open <em>Tools &gt; Manage Libraries...</em> (or the library icon on the left), search for <code>Ai-Thinker-RD-03</code> and click <em>Install</em>. When a new version is released, the IDE offers it there as an update (<em>Update</em>).</p>
+<p ><b>arduino-cli:</b></p>
+<div class="fragment"><div class="line">arduino-cli lib install &quot;Ai-Thinker-RD-03&quot;</div>
+</div><!-- fragment --><p ><b>Arduino IDE, ZIP file:</b> download the ZIP of a version from the <a href="https://github.com/Gjorgjevikj/Ai-Thinker-RD-03/releases">Releases</a> page (or <em>Code &gt; Download ZIP</em> for the latest development state), then in the IDE choose <em>Sketch &gt; Include Library &gt; Add .ZIP Library...</em> A library installed this way is not updated by the Library Manager.</p>
 <p ><b>Git:</b> clone it into the <code>libraries</code> folder of your sketchbook:</p>
 <div class="fragment"><div class="line">git clone https://github.com/Gjorgjevikj/Ai-Thinker-RD-03.git</div>
 </div><!-- fragment --><p ><b>PlatformIO:</b> add it to <code>platformio.ini</code>:</p>
-<div class="fragment"><div class="line">lib_deps = https://github.com/Gjorgjevikj/Ai-Thinker-RD-03.git</div>
-</div><!-- fragment --><p >After the installation the examples are in <em>File &gt; Examples &gt; Ai-Thinker-RD-03</em>.</p>
+<div class="fragment"><div class="line">lib_deps = https://github.com/Gjorgjevikj/Ai-Thinker-RD-03.git#v1.0.0</div>
+</div><!-- fragment --><p >Leave out <code>#v1.0.0</code> to get the latest state of the <code>main</code> branch.</p>
+<p >After the installation the examples are in <em>File &gt; Examples &gt; Ai-Thinker-RD-03</em>.</p>
 <p ><a class="anchor" id="wiring"></a> </p>
 <h1><a class="anchor" id="autotoc_md7"></a>
 Wiring</h1>
