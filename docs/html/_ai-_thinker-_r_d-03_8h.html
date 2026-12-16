@@ -154,6 +154,7 @@ Macros</h2></td></tr>
 <dl class="section author"><dt>Author</dt><dd>Dejan Gjorgjevikj </dd></dl>
 <dl class="section version"><dt>Version</dt><dd>1.0.0, 16.12.2026</dd></dl>
 <p>The Rd-03 is a 24 GHz Frequency Modulated Continuous Wave radar for human presence detection. Its range is divided into 16 distance gates of 70 cm; for every gate a trigger threshold and a hold threshold can be configured.</p>
+<p >Supported module: the original Ai-Thinker Rd-03 (protocol version 2, tested with firmware v2.0.2). The Rd-03D, Rd-03E and Rd-03 V2 are different modules with similar names: they speak other protocols and are NOT supported by this library at this time.</p>
 <p >The library talks to the sensor over a UART (any Stream, 115200 8N1) using the serial protocol V1.0.1 of the sensor. The sensor sends its output in one of three system modes:</p><ul>
 <li>Normal mode (factory default): text lines "ON", "OFF" and "Range &lt;cm&gt;", about 9.5 per second</li>
 <li>Report mode: binary frames with the presence, the distance and the energy of each of the 16 gates (9.3 / s)</li>
@@ -164,8 +165,8 @@ Macros</h2></td></tr>
 <div class="line">Serial1.setRxBufferSize(4096);                         <span class="comment">// ESP32: room for the RDMap stream of Debug mode</span></div>
 <div class="line">Serial1.<a class="code hl_function" href="class_ai_thinker___r_d__03.html#a5b9369ebd77192652a42a1293884e992">begin</a>(115200, SERIAL_8N1, RX_PIN, TX_PIN);     <span class="comment">// the radar UART (115200 8N1)</span></div>
 <div class="line">radar.<a class="code hl_function" href="class_ai_thinker___r_d__03.html#a5b9369ebd77192652a42a1293884e992">begin</a>(Serial1);</div>
-<div class="ttc" id="aclass_ai_thinker___r_d__03_html"><div class="ttname"><a href="class_ai_thinker___r_d__03.html">AiThinker_RD_03</a></div><div class="ttdoc">The Rd-03 radar sensor, connected to a UART. One object per sensor, see begin() and read()</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.h:182</div></div>
-<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a5b9369ebd77192652a42a1293884e992"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a5b9369ebd77192652a42a1293884e992">AiThinker_RD_03::begin</a></div><div class="ttdeci">bool begin(Stream &amp;rStream)</div><div class="ttdoc">Associates the sensor with its UART</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.cpp:36</div></div>
+<div class="ttc" id="aclass_ai_thinker___r_d__03_html"><div class="ttname"><a href="class_ai_thinker___r_d__03.html">AiThinker_RD_03</a></div><div class="ttdoc">The Rd-03 radar sensor, connected to a UART. One object per sensor, see begin() and read()</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.h:194</div></div>
+<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a5b9369ebd77192652a42a1293884e992"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a5b9369ebd77192652a42a1293884e992">AiThinker_RD_03::begin</a></div><div class="ttdeci">bool begin(Stream &amp;rStream)</div><div class="ttdoc">Associates the sensor with its UART</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.cpp:38</div></div>
 </div><!-- fragment --><ul>
 <li>call radar.read() often in loop(); it processes all received bytes and never blocks</li>
 <li>newData() tells when new data has arrived; presence(), distance() work in Normal and Report mode, energyAtGate(g) in Report mode, doppler(d, g) / dopplerTable() in Debug mode; dataType() tells which</li>
@@ -194,8 +195,8 @@ Macros</h2></td></tr>
 <li>setLogger(), sendRaw(), lastAckReply(), lastAckStatus(), dumpFrame(), dumpAckFrame()</li>
 <li>version macros, build flags RD03_RING_SIZE and RD03_DEBUG_FRAMES</li>
 </ul>
-<p >License: Released under the GNU General Public License v3.0 (GPL-3.0), see <a href="https://www.arduinolibraries.info/licenses/gpl-3-0">https://www.arduinolibraries.info/licenses/gpl-3-0</a> and the LICENSE file for the full license. This library is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</p>
-<p ><a href="https://github.com/Gjorgjevikj/Ai-Thinker-RD-03.git">https://github.com/Gjorgjevikj/Ai-Thinker-RD-03.git</a> </p>
+<p >License: </p><dl class="section copyright"><dt>Copyright</dt><dd>Copyright (C) 2024-2026 Dejan Gjorgjevikj. Released under the GNU General Public License v3.0 (GPL-3.0), see the LICENSE file and <a href="https://www.gnu.org/licenses/gpl-3.0.html">https://www.gnu.org/licenses/gpl-3.0.html</a> for the full license. This library is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.</dd></dl>
+<p><a href="https://github.com/Gjorgjevikj/Ai-Thinker-RD-03.git">https://github.com/Gjorgjevikj/Ai-Thinker-RD-03.git</a> </p>
 </div><h2 class="groupheader">Macro Definition Documentation</h2>
 <a id="aa32d246a359f23160d84eebfa11da206" name="aa32d246a359f23160d84eebfa11da206"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa32d246a359f23160d84eebfa11da206">&#9670;&nbsp;</a></span>_AI_THINKER_RD_03_H</h2>

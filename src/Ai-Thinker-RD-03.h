@@ -10,6 +10,10 @@
   The Rd-03 is a 24 GHz Frequency Modulated Continuous Wave radar for human presence detection. Its range is divided
   into 16 distance gates of 70 cm; for every gate a trigger threshold and a hold threshold can be configured.
 
+  Supported module: the original Ai-Thinker Rd-03 (protocol version 2, tested with firmware v2.0.2).
+  The Rd-03D, Rd-03E and Rd-03 V2 are different modules with similar names: they speak other protocols
+  and are NOT supported by this library at this time.
+
   The library talks to the sensor over a UART (any Stream, 115200 8N1) using the serial protocol V1.0.1 of the sensor.
   The sensor sends its output in one of three system modes:
     - Normal mode (factory default): text lines "ON", "OFF" and "Range <cm>", about 9.5 per second
@@ -77,8 +81,9 @@ History of changes:
                         - version macros, build flags RD03_RING_SIZE and RD03_DEBUG_FRAMES
 
 License:
+  @copyright Copyright (C) 2024-2026 Dejan Gjorgjevikj.
   Released under the GNU General Public License v3.0 (GPL-3.0),
-  see https://www.arduinolibraries.info/licenses/gpl-3-0 and the LICENSE file for the full license.
+  see the LICENSE file and https://www.gnu.org/licenses/gpl-3.0.html for the full license.
   This library is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even
   the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 
@@ -160,10 +165,17 @@ https://github.com/Gjorgjevikj/Ai-Thinker-RD-03.git
 #error "Ai-Thinker-RD-03: cannot determine the byte order of the target - this library supports little endian systems only."
 #endif
 
-// Receive buffers (build flags, the same for the sketch and the library source, like RD03_LOG_LEVEL):
-//   RD03_DEBUG_FRAMES   1 (default): Debug mode RDMap frames are received (1288-byte buffer + a ring of at least 2048)
-//                       0: RDMap frames are skipped, no RDMap buffer, the ring can be 128 bytes (about 0.3 KB in total)
-//   RD03_RING_SIZE      the circular buffer for the received bytes: a power of 2 that holds the longest frame
+// Receive buffers. Only Debug mode needs large buffers (an RDMap is 1288 bytes); see "Memory use and Debug mode"
+// in the README.md.
+//   RD03_DEBUG_FRAMES   1 (default): all three modes are received; RDMap buffer 1288 bytes + a ring of 2048 bytes,
+//                          one radar object takes 3516 bytes. Needed only if Debug mode (RDMaps) is used.
+//                       0: Normal and Report mode only, RDMaps are skipped; no RDMap buffer, a ring of 128 bytes,
+//                          one radar object takes 308 bytes (about 3.2 KB less RAM).
+//   RD03_RING_SIZE      the circular buffer for the received bytes: a power of 2, at least 128, and at least 2048
+//                       when RDMaps are received. Against lost RDMaps a larger UART receive buffer helps, not this.
+// These are build flags: set them for the whole build (arduino-cli --build-property, PlatformIO build_flags, or
+// change the defaults below). Do NOT #define them in the sketch: the library source is compiled without that
+// #define, the radar object would have a different size in the sketch and in the library, and memory is overwritten.
 #ifndef RD03_DEBUG_FRAMES
 #define RD03_DEBUG_FRAMES 1
 #endif

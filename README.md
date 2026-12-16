@@ -2,9 +2,11 @@
 
 [![CI](https://github.com/Gjorgjevikj/Ai-Thinker-RD-03/actions/workflows/ci.yml/badge.svg)](https://github.com/Gjorgjevikj/Ai-Thinker-RD-03/actions/workflows/ci.yml)
 
-An Arduino library for the **Ai-Thinker Rd-03**, a 24 GHz human presence radar module. It is made for and tested on the **ESP32-S3** and the **ESP32**.
+An Arduino library for the **Ai-Thinker Rd-03**, a small 24 GHz human presence radar module. It is made for and tested on the **ESP32-S3** and the **ESP32**.
 
-The Rd-03 is an FMCW (Frequency Modulated Continuous Wave) radar. Unlike a PIR sensor, it detects not only people who move but also people who sit or stand still, and it reports how far away they are. Its range is divided into 16 distance gates of 70 cm, and each gate has its own thresholds.
+The Rd-03 is an FMCW (Frequency Modulated Continuous Wave) radar: it sends a radio signal whose frequency rises continuously and compares it with the reflections. The difference in frequency tells how far away a reflecting object is, and the change of the phase tells whether it moves. So, unlike a PIR sensor, it detects not only people who walk but also people who sit or stand still, and it reports how far away they are. Typical uses are switching lights, screens or air conditioning by presence, room occupancy, and data for human activity recognition.
+
+The radar divides its range into 16 distance gates of 70 cm. In each gate it compares the energy of the reflections with a trigger threshold (someone arrives) and a hold threshold (someone is still there). It reports the result over a UART, in one of three modes, and it can be configured over the same UART.
 
 The library covers both sides of the serial protocol:
 
@@ -13,23 +15,43 @@ The library covers both sides of the serial protocol:
 
 The [`radar_web`](#web-interface) example does both in the browser: it shows the live data and changes the settings on a web page hosted on the ESP32 itself.
 
-![Web interface of the radar_web example](extras/rd03web.png)
+| Ai-Thinker Rd-03, front and back | Pins |
+|:---:|:---:|
+| ![Ai-Thinker Rd-03 module, front and back](extras/rd03-front-back.png) | ![Ai-Thinker Rd-03 pins: OT2, RX, OT1, GND, 3V3](extras/20230816095915_36419.png) |
+| The name Rd-03 is printed on the back | 3.3 V supply, UART at 115200 baud, see [Wiring](#wiring) |
+
+<a name="not-supported"></a>
+### Similar modules that are NOT supported
+
+Ai-Thinker sells other radar modules with similar names. **They speak different protocols and are NOT supported by this library at this time.** Check the module before you buy or connect it:
+
+| Rd-03 V2 | Rd-03D | Rd-03E |
+|:---:|:---:|:---:|
+| ![Ai-Thinker Rd-03 V2](extras/rd03v2.png) | ![Ai-Thinker Rd-03D, front and back](extras/RD-03D.png) | ![Ai-Thinker Rd-03E, front and back](extras/RD-03E.png) |
+| Looks almost the same as the Rd-03, but its pins are numbered 1 to 5 instead of named. Other radar chip (ICLEGEND MICRO S1KM0000) and its own protocol | Longer board with the pins RX, TX, GND, DEBUG, DP, DM, 5V and a connector. Tracks the position of several people | Pins VCC, GND, OT1, RX, OT2 at the bottom edge of the antenna side, Rd-03E on the back. Precise distance measurement and gesture recognition |
+| [documents](https://docs.ai-thinker.com/en/Rd-03_V2/index.html) | [product page](https://en.ai-thinker.com/pro_view-140.html) | [product page](https://en.ai-thinker.com/pro_view-141.html) |
+
+Support for some of them may be added later.
 
 ### A bit of history
 
-Version 0.7 (2024) was written from the manufacturer documents, some of them in Chinese, with Google Translate. Version 1.0 is a complete rewrite with the reading design of the [HLK_LD2410](https://github.com/Gjorgjevikj/HLK_LD2410) library 1.1.0, a new API, examples and automated tests. Every example was run on a real Rd-03 (firmware v2.0.2) connected to an ESP32-S3, and the behaviours that the documents do not describe were measured on it: saving the parameters, the automatic threshold, the timing of the answers.
+This library was developed from scratch, based on the manufacturer datasheet(s), some of them only in Chinese and read with the help of Google Translate. It was initially tested and documented during the winter of 2024, using only natural intelligence at that time 🙂
+
+It was used for data collection in research projects on human activity recognition (HAR) with the ESP32, mainly for setting up the radar parameters and reading the energy of the gates. Version 1.0 is a complete rewrite with the reading design of the [HLK_LD2410](https://github.com/Gjorgjevikj/HLK_LD2410) library 1.1.0: a more robust frame parser, a new API, all the commands of the protocol, a web interface, more examples and automated tests. Every example was run on a real Rd-03 (firmware v2.0.2) connected to an ESP32-S3, and the behaviours that the documents do not describe were measured on it: saving the parameters, the automatic threshold, the timing of the answers.
 
 ### Protocol documents
 
-- [Rd-03 documents](https://docs.ai-thinker.com/en/rd-03) (Ai-Thinker): specification and the serial communication protocol V1.0.1
+- [Rd-03 series documents](https://docs.ai-thinker.com/en/rd-03) (Ai-Thinker)
+- [Ai-Thinker radar modules](https://en.ai-thinker.com/home) (Ai-Thinker home page, product pages)
 
-The library is for the Rd-03 (protocol version 2). The Rd-03 V2, Rd-03D and Rd-03E use other protocols.
+The library follows the *Rd-03 Serial communication protocol V1.0.1* (Ai-Thinker, 2023). The documents of the original Rd-03, this specification and protocol, are no longer on the Ai-Thinker web site, which now lists only the newer modules of the series (Rd-03 V2, Rd-03D, Rd-03E and others).
 
 *I am a hobbyist. I have no affiliation with any manufacturer developing or selling radar modules.*
 
 <a name="contents"></a>
 ## Contents
 
+- [Similar modules that are NOT supported](#not-supported)
 - [What is new in 1.0.0](#whats-new)
 - [Installation](#installation)
 - [Wiring](#wiring)
@@ -79,17 +101,23 @@ After the installation the examples are in *File > Examples > Ai-Thinker-RD-03*.
 <a name="wiring"></a>
 ## Wiring
 
-The Rd-03 has 5 pins. TX and RX are crossed: the TX of the radar (`OT1`) goes to the RX pin of the ESP32 and the other way around. The examples use `Serial1` on these pins of the ESP32-S3-DevKitC-1:
+![Ai-Thinker Rd-03 pins](extras/20230816095915_36419.png)
 
-| Rd-03 | ESP32-S3 | Note |
+The Rd-03 has 5 pins on one edge, labelled on the antenna side. From the top of the picture:
+
+| Pin | Function | Connect to (ESP32-S3) |
 |---|---|---|
-| OT1 (TX) | GPIO 18 (`RADAR_RX_PIN`) | data from the radar |
-| RX | GPIO 17 (`RADAR_TX_PIN`) | commands to the radar |
-| 3.3V | 3.3V | **3.3 V only** |
-| GND | GND | |
-| OT2 | any input pin, optional | high while someone is detected |
+| **OT2** | Digital output: high or low according to the detection result | an input pin, optional |
+| **RX** | UART receive: commands to the radar | GPIO 17 (`RADAR_TX_PIN`) |
+| **OT1** | UART transmit: data from the radar | GPIO 18 (`RADAR_RX_PIN`) |
+| **GND** | Ground | GND |
+| **3V3** | Supply, **3.3 V only** | 3.3V |
 
-Any free pins can be used, also on the other ESP32 variants: change `RADAR_RX_PIN` and `RADAR_TX_PIN` at the top of the example.
+TX and RX are crossed: the transmit pin of the radar (`OT1`) goes to the receive pin of the ESP32, and the other way around. The library needs only these four wires; `OT2` can stay unconnected. The four pads on the back (3V3, CLK, DIO, GND) are not used: leave them unconnected.
+
+The examples use `Serial1` on GPIO 18 and 17 of the ESP32-S3-DevKitC-1. Any free pins can be used, also on the other ESP32 variants: change `RADAR_RX_PIN` and `RADAR_TX_PIN` at the top of the example.
+
+The Rd-03 is a **3.3 V** module, do not connect it to 5 V. Its signal pins work at 3.3 V too, so they connect to the ESP32 directly.
 
 The UART runs at **115200 baud, 8N1**; the Rd-03 has no command to change it. For Debug mode give the UART a large receive buffer, **before** `Serial1.begin()`:
 
@@ -228,7 +256,10 @@ All the examples are made for the ESP32-S3 (radar on GPIO 18 / 17) and compile f
 <a name="web-interface"></a>
 ### Web interface
 
-The `radar_web` example turns the ESP32 into a small web server. Its page (shown at the top of this page) shows what the radar is reporting and configures the module, on a computer or on a phone:
+The `radar_web` example turns the ESP32 into a small web server. Its page shows what the radar is reporting and configures the module, on a computer or on a phone:
+
+![Web interface of the radar_web example](extras/rd03web.png)
+
 
 - **Distance gates:** in Report mode the bars are the energy in every gate, on a dB scale. Each gate has two handles, the trigger threshold (solid) and the hold threshold (dashed). Drag them or type the values, then press *Apply*. Only the changed thresholds are sent, and the page shows what the radar has stored.
 - **Range-Doppler map** in Debug mode: the strength of the reflections at each gate (across) and Doppler bin (up), with the strongest point marked:
@@ -264,13 +295,38 @@ The radar cannot be asked which mode it is in: `dataType()` tells what the last 
 
 ### Reading
 
-`read()` takes the bytes that have arrived into a circular buffer (2048 bytes, so that an RDMap fits), finds the frames and lines there and returns immediately. Every frame is checked: header, length, footer, and for an RDMap the trailer at its end. A damaged frame is dropped and the search goes on from its next byte, so a valid frame behind it is not lost. The last data and the last ACK frame have separate buffers, so the getters keep returning the last data while a configuration command runs.
+`read()` takes the bytes that have arrived into a circular buffer (2048 bytes by default, so that an RDMap fits, see [Memory use and Debug mode](#memory)), finds the frames and lines there and returns immediately. Every frame is checked: header, length, footer, and for an RDMap the trailer at its end. A damaged frame is dropped and the search goes on from its next byte, so a valid frame behind it is not lost. The last data and the last ACK frame have separate buffers, so the getters keep returning the last data while a configuration command runs.
 
 `newData()` returns `true` once for every new data (once for several, if more came in since the last call), so call it after `read()`. `dataMillis()` is the `millis()` at which the last data was completed. Do not use the return value of `read()` to detect data: a frame can also be completed from bytes taken earlier.
 
-In Debug mode the radar sends about 6 KB per second. Call `read()` often and give the UART a receive buffer of 4096 bytes, otherwise RDMaps are lost: they are recognised and dropped, nothing else breaks.
+<a name="memory"></a>
+### Memory use and Debug mode
 
-If you do not need Debug mode, the build flag `RD03_DEBUG_FRAMES=0` leaves out the RDMap buffer and makes the ring 128 bytes (about 0.3 KB in total). The ring size can also be set with `RD03_RING_SIZE` (a power of 2). Build flags must be the same for the sketch and the library, see [Log messages](#log-messages).
+**Only Debug mode needs large buffers.** An RDMap is 1288 bytes, and the radar sends about 6 KB of them per second. The Normal-mode lines (up to 13 bytes) and the Report frames (45 bytes) need very little. So the library has a build flag, `RD03_DEBUG_FRAMES`, that decides whether RDMaps can be received at all:
+
+| | `RD03_DEBUG_FRAMES=1` (default) | `RD03_DEBUG_FRAMES=0` |
+|---|---|---|
+| Data received | Normal, Report and Debug mode | Normal and Report mode; RDMaps are recognised and skipped |
+| Circular buffer for the received bytes (`RD03_RING_SIZE`) | 2048 bytes | 128 bytes |
+| Buffer for the last RDMap | 1288 bytes | none |
+| Size of one `AiThinker_RD_03` object | **3516 bytes** | **308 bytes** |
+| RAM used by `basic_presence` on the ESP32-S3 (global variables) | 25520 bytes | 22320 bytes (3200 less) |
+| `hasMapData()`, `dopplerTable()`, `doppler()` | the last RDMap | always `false`, `nullptr`, `0` |
+| UART receive buffer (`Serial1.setRxBufferSize()`) | 4096 bytes recommended | the ESP32 default (256 bytes) is enough |
+
+**Keep the default if you use Debug mode**, or if you are not sure. In Debug mode also give the UART a large receive buffer, before `Serial1.begin()`, and call `read()` often, otherwise RDMaps are lost: they are recognised and dropped, nothing else breaks. The examples that use Debug mode (`debug_rdmap_dump`, `radar_menu`, `radar_web`, `soak_test`, `ack_timing`) do this.
+
+**Set `RD03_DEBUG_FRAMES=0` if you never use Debug mode** and want to save about 3.2 KB of RAM per radar, for example on a board with little memory or with several radars. Normal and Report mode work exactly the same.
+
+`RD03_RING_SIZE` sets the circular buffer directly: a power of 2, at least 128, and at least 2048 when RDMaps are received. A larger ring does not help against lost RDMaps; the UART receive buffer does.
+
+**How to set the flag.** It must be set for the whole build, so that the sketch and the library are compiled with the same value:
+
+- arduino-cli: `--build-property "compiler.cpp.extra_flags=-DRD03_DEBUG_FRAMES=0"`
+- PlatformIO: `build_flags = -DRD03_DEBUG_FRAMES=0` in `platformio.ini`
+- Arduino IDE: it has no setting for build flags. Either change the default in `src/Ai-Thinker-RD-03.h` (`#define RD03_DEBUG_FRAMES 1` to `0`, this is lost when the library is updated), or add the line `compiler.cpp.extra_flags=-DRD03_DEBUG_FRAMES=0` to a file `platform.local.txt` next to `platform.txt` of the ESP32 board package (this applies to all your sketches for that board package).
+
+**Do not `#define` it in the sketch** before `#include <Ai-Thinker-RD-03.h>`. The library source is compiled separately, without your `#define`, so the sketch and the library would disagree on the size of the radar object and overwrite each other's memory. The same applies to `RD03_RING_SIZE`. (A `#define` of `RD03_LOG_LEVEL` in the sketch is harmless, but it has no effect on the messages of the library.)
 
 ### Distance gates and thresholds
 
@@ -361,6 +417,7 @@ More detailed messages, such as a hex dump of all the frames, have to be compile
 
 - arduino-cli: `--build-property "compiler.cpp.extra_flags=-DRD03_LOG_LEVEL=7"`
 - PlatformIO: `build_flags = -DRD03_LOG_LEVEL=7`
+- Arduino IDE: see [How to set the flag](#memory) in *Memory use and Debug mode*
 
 The levels are described at the beginning of [Ai-Thinker-RD-03.h](https://github.com/Gjorgjevikj/Ai-Thinker-RD-03/blob/main/src/Ai-Thinker-RD-03.h).
 
@@ -460,7 +517,7 @@ The functions that return `bool` return `true` if the radar confirmed the comman
 
 The `test` folder has 59 automated tests that run on a PC with a simulated radar, which answers with the ACKs recorded from the real module and saves the parameters the way the module does. Run them with `make -C test` (g++ is needed). They run in three builds: the default one, with all the log messages compiled in, and without the RDMap buffer (46 tests). The CI runs them and compiles all the examples for the ESP32-S3 and the ESP32 at every push.
 
-On the hardware, all the examples were run on an Rd-03 with firmware v2.0.2 and an ESP32-S3, except `persistence_check` (the same behaviour was tested with a separate sketch) and `radar_web`, which was tested in the browser against a simulated radar.
+On the hardware, all the examples were run on an Rd-03 with firmware v2.0.2 and an ESP32-S3.
 
 <a name="history-of-changes"></a>
 ## History of changes
@@ -472,6 +529,8 @@ On the hardware, all the examples were run on an Rd-03 with firmware v2.0.2 and 
 
 <a name="license"></a>
 ## License
+
+Copyright (C) 2024-2026 Dejan Gjorgjevikj.
 
 Released under the [GNU General Public License v3.0](https://www.gnu.org/licenses/gpl-3.0.html), see the [LICENSE](https://github.com/Gjorgjevikj/Ai-Thinker-RD-03/blob/main/LICENSE) file.
 

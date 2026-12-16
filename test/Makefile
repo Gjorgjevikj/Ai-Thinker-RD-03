@@ -1,3 +1,5 @@
+# Ai-Thinker-RD-03 library, https://github.com/Gjorgjevikj/Ai-Thinker-RD-03
+# Copyright (C) 2024-2026 Dejan Gjorgjevikj. Released under the GNU General Public License v3.0 (GPL-3.0), see the LICENSE file.
 # Host unit tests for Ai-Thinker-RD-03 (no hardware needed).
 #   make          build and run (at the default log level and with all logging compiled in)
 #   make clean

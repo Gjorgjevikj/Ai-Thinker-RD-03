@@ -1,3 +1,5 @@
+// Ai-Thinker-RD-03 library, https://github.com/Gjorgjevikj/Ai-Thinker-RD-03
+// Copyright (C) 2024-2026 Dejan Gjorgjevikj. Released under the GNU General Public License v3.0 (GPL-3.0), see the LICENSE file.
 // Minimal Arduino API stub for compiling the library on a PC (host unit tests).
 // Only what the library uses is provided. Time is simulated: it advances only through
 // delay() / delayMicroseconds() and fake::advanceMicros().

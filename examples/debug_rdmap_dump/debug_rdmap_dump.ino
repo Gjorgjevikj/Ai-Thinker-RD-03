@@ -12,8 +12,19 @@
     so the UART gets a 4 KB receive buffer and read() is called as often as possible.
 
     Wiring: Rd-03 TX -> RADAR_RX_PIN, Rd-03 RX -> RADAR_TX_PIN, 3.3V, GND.
+
+    Memory: this sketch uses Debug mode (RDMaps), so it needs RD03_DEBUG_FRAMES=1, the default, and a large UART
+    receive buffer (see "Memory use and Debug mode" in the README).
+
+    For the Ai-Thinker Rd-03 only: the Rd-03D, Rd-03E and Rd-03 V2 speak other protocols and are not supported.
+    Part of the Ai-Thinker-RD-03 library, https://github.com/Gjorgjevikj/Ai-Thinker-RD-03
+    Copyright (C) 2024-2026 Dejan Gjorgjevikj. Released under the GNU General Public License v3.0 (GPL-3.0), see the LICENSE file.
 */
 #include <Ai-Thinker-RD-03.h>
+
+#if !RD03_DEBUG_FRAMES
+#error "debug_rdmap_dump needs RD03_DEBUG_FRAMES=1 (the default): the library was built without RDMap support"
+#endif
 
 // ESP32-S3-DevKitC-1, radar on Serial1 (any free pins can be used)
 #define RADAR_RX_PIN 18 // ESP32 pin connected to the radar TX

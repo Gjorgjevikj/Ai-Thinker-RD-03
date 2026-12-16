@@ -66,32 +66,55 @@ $(document).ready(function(){initNavTree('index.html',''); initResizable(); });
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><p ><a class="anchor" id="md_README"></a> <a href="https://github.com/Gjorgjevikj/Ai-Thinker-RD-03/actions/workflows/ci.yml"><img src="https://github.com/Gjorgjevikj/Ai-Thinker-RD-03/actions/workflows/ci.yml/badge.svg" alt="CI" style="pointer-events: none;" class="inline"/></a></p>
-<p >An Arduino library for the <b>Ai-Thinker Rd-03</b>, a 24 GHz human presence radar module. It is made for and tested on the <b>ESP32-S3</b> and the <b>ESP32</b>.</p>
-<p >The Rd-03 is an FMCW (Frequency Modulated Continuous Wave) radar. Unlike a PIR sensor, it detects not only people who move but also people who sit or stand still, and it reports how far away they are. Its range is divided into 16 distance gates of 70 cm, and each gate has its own thresholds.</p>
+<p >An Arduino library for the <b>Ai-Thinker Rd-03</b>, a small 24 GHz human presence radar module. It is made for and tested on the <b>ESP32-S3</b> and the <b>ESP32</b>.</p>
+<p >The Rd-03 is an FMCW (Frequency Modulated Continuous Wave) radar: it sends a radio signal whose frequency rises continuously and compares it with the reflections. The difference in frequency tells how far away a reflecting object is, and the change of the phase tells whether it moves. So, unlike a PIR sensor, it detects not only people who walk but also people who sit or stand still, and it reports how far away they are. Typical uses are switching lights, screens or air conditioning by presence, room occupancy, and data for human activity recognition.</p>
+<p >The radar divides its range into 16 distance gates of 70 cm. In each gate it compares the energy of the reflections with a trigger threshold (someone arrives) and a hold threshold (someone is still there). It reports the result over a UART, in one of three modes, and it can be configured over the same UART.</p>
 <p >The library covers both sides of the serial protocol:</p>
 <ul>
 <li><b>Reading</b> in all three output modes of the radar: presence and distance (Normal mode), also the energy of every gate (Report mode), and the complete range-Doppler map (Debug mode).</li>
 <li><b>Configuring:</b> detection range, disappear delay, trigger and hold threshold of every gate, automatic threshold generation, system mode, and saving the parameters so that they survive a power-off.</li>
 </ul>
 <p >The <a class="el" href="index.html#web-interface">`radar_web`</a> example does both in the browser: it shows the live data and changes the settings on a web page hosted on the ESP32 itself.</p>
-<div class="image">
-<img src="rd03web.png" alt=""/>
-<div class="caption">
-Web interface of the radar_web example</div></div>
-    <h2><a class="anchor" id="autotoc_md1"></a>
-A bit of history</h2>
-<p >Version 0.7 (2024) was written from the manufacturer documents, some of them in Chinese, with Google Translate. Version 1.0 is a complete rewrite with the reading design of the <a href="https://github.com/Gjorgjevikj/HLK_LD2410">HLK_LD2410</a> library 1.1.0, a new API, examples and automated tests. Every example was run on a real Rd-03 (firmware v2.0.2) connected to an ESP32-S3, and the behaviours that the documents do not describe were measured on it: saving the parameters, the automatic threshold, the timing of the answers.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadCenter">Ai-Thinker Rd-03, front and back   </th><th class="markdownTableHeadCenter">Pins    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyCenter"><img src="rd03-front-back.png" alt="" class="inline" title="Ai-Thinker Rd-03 module, front and back"/>      </td><td class="markdownTableBodyCenter"><img src="20230816095915_36419.png" alt="" class="inline" title="Ai-Thinker Rd-03 pins: OT2, RX, OT1, GND, 3V3"/>       </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyCenter">The name Rd-03 is printed on the back   </td><td class="markdownTableBodyCenter">3.3 V supply, UART at 115200 baud, see <a class="el" href="index.html#wiring">Wiring</a>   </td></tr>
+</table>
+<p ><a class="anchor" id="not-supported"></a> </p>
+<h2><a class="anchor" id="autotoc_md1"></a>
+Similar modules that are NOT supported</h2>
+<p >Ai-Thinker sells other radar modules with similar names. <b>They speak different protocols and are NOT supported by this library at this time.</b> Check the module before you buy or connect it:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadCenter">Rd-03 V2   </th><th class="markdownTableHeadCenter">Rd-03D   </th><th class="markdownTableHeadCenter">Rd-03E    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyCenter"><img src="rd03v2.png" alt="" class="inline" title="Ai-Thinker Rd-03 V2"/>      </td><td class="markdownTableBodyCenter"><img src="RD-03D.png" alt="" class="inline" title="Ai-Thinker Rd-03D, front and back"/>      </td><td class="markdownTableBodyCenter"><img src="RD-03E.png" alt="" class="inline" title="Ai-Thinker Rd-03E, front and back"/>       </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyCenter">Looks almost the same as the Rd-03, but its pins are numbered 1 to 5 instead of named. Other radar chip (ICLEGEND MICRO S1KM0000) and its own protocol   </td><td class="markdownTableBodyCenter">Longer board with the pins RX, TX, GND, DEBUG, DP, DM, 5V and a connector. Tracks the position of several people   </td><td class="markdownTableBodyCenter">Pins VCC, GND, OT1, RX, OT2 at the bottom edge of the antenna side, Rd-03E on the back. Precise distance measurement and gesture recognition    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyCenter"><a href="https://docs.ai-thinker.com/en/Rd-03_V2/index.html">documents</a>   </td><td class="markdownTableBodyCenter"><a href="https://en.ai-thinker.com/pro_view-140.html">product page</a>   </td><td class="markdownTableBodyCenter"><a href="https://en.ai-thinker.com/pro_view-141.html">product page</a>   </td></tr>
+</table>
+<p >Support for some of them may be added later.</p>
 <h2><a class="anchor" id="autotoc_md2"></a>
+A bit of history</h2>
+<p >This library was developed from scratch, based on the manufacturer datasheet(s), some of them only in Chinese and read with the help of Google Translate. It was initially tested and documented during the winter of 2024, using only natural intelligence at that time 🙂</p>
+<p >It was used for data collection in research projects on human activity recognition (HAR) with the ESP32, mainly for setting up the radar parameters and reading the energy of the gates. Version 1.0 is a complete rewrite with the reading design of the <a href="https://github.com/Gjorgjevikj/HLK_LD2410">HLK_LD2410</a> library 1.1.0: a more robust frame parser, a new API, all the commands of the protocol, a web interface, more examples and automated tests. Every example was run on a real Rd-03 (firmware v2.0.2) connected to an ESP32-S3, and the behaviours that the documents do not describe were measured on it: saving the parameters, the automatic threshold, the timing of the answers.</p>
+<h2><a class="anchor" id="autotoc_md3"></a>
 Protocol documents</h2>
 <ul>
-<li><a href="https://docs.ai-thinker.com/en/rd-03">Rd-03 documents</a> (Ai-Thinker): specification and the serial communication protocol V1.0.1</li>
+<li><a href="https://docs.ai-thinker.com/en/rd-03">Rd-03 series documents</a> (Ai-Thinker)</li>
+<li><a href="https://en.ai-thinker.com/home">Ai-Thinker radar modules</a> (Ai-Thinker home page, product pages)</li>
 </ul>
-<p >The library is for the Rd-03 (protocol version 2). The Rd-03 V2, Rd-03D and Rd-03E use other protocols.</p>
+<p >The library follows the <em>Rd-03 Serial communication protocol V1.0.1</em> (Ai-Thinker, 2023). The documents of the original Rd-03, this specification and protocol, are no longer on the Ai-Thinker web site, which now lists only the newer modules of the series (Rd-03 V2, Rd-03D, Rd-03E and others).</p>
 <p ><em>I am a hobbyist. I have no affiliation with any manufacturer developing or selling radar modules.</em></p>
 <p ><a class="anchor" id="contents"></a> </p>
-<h1><a class="anchor" id="autotoc_md3"></a>
+<h1><a class="anchor" id="autotoc_md4"></a>
 Contents</h1>
 <ul>
+<li><a class="el" href="index.html#not-supported">Similar modules that are NOT supported</a></li>
 <li><a class="el" href="index.html#whats-new">What is new in 1.0.0</a></li>
 <li><a class="el" href="index.html#installation">Installation</a></li>
 <li><a class="el" href="index.html#wiring">Wiring</a></li>
@@ -103,7 +126,7 @@ Contents</h1>
 <li><a class="el" href="index.html#license">License</a></li>
 </ul>
 <p ><a class="anchor" id="whats-new"></a> </p>
-<h1><a class="anchor" id="autotoc_md4"></a>
+<h1><a class="anchor" id="autotoc_md5"></a>
 What is new in 1.0.0</h1>
 <p >Version 1.0.0 is a <b>complete rewrite</b>. The API of 0.7.0 is removed, so sketches written for it have to be changed.</p>
 <ul>
@@ -116,7 +139,7 @@ What is new in 1.0.0</h1>
 <li><b>Examples and tests:</b> 10 examples for the ESP32-S3, among them a serial menu and a web interface; 59 automated tests on a PC with a simulated radar.</li>
 </ul>
 <p ><a class="anchor" id="installation"></a> </p>
-<h1><a class="anchor" id="autotoc_md5"></a>
+<h1><a class="anchor" id="autotoc_md6"></a>
 Installation</h1>
 <p >The library needs the <a href="https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html">ESP32 board package</a> and no other libraries. Only the <code>radar_web</code> example needs two more, see <a class="el" href="index.html#examples">Examples</a>.</p>
 <p ><b>Arduino IDE, Library Manager:</b> open <em>Tools &gt; Manage Libraries...</em>, search for <code>Ai-Thinker-RD-03</code> and click <em>Install</em>. An installed older version is updated there too (<em>Update</em>). If it is not listed, use the ZIP file.</p>
@@ -127,29 +150,35 @@ Installation</h1>
 <div class="fragment"><div class="line">lib_deps = https://github.com/Gjorgjevikj/Ai-Thinker-RD-03.git</div>
 </div><!-- fragment --><p >After the installation the examples are in <em>File &gt; Examples &gt; Ai-Thinker-RD-03</em>.</p>
 <p ><a class="anchor" id="wiring"></a> </p>
-<h1><a class="anchor" id="autotoc_md6"></a>
+<h1><a class="anchor" id="autotoc_md7"></a>
 Wiring</h1>
-<p >The Rd-03 has 5 pins. TX and RX are crossed: the TX of the radar (<code>OT1</code>) goes to the RX pin of the ESP32 and the other way around. The examples use <code>Serial1</code> on these pins of the ESP32-S3-DevKitC-1:</p>
+<div class="image">
+<img src="20230816095915_36419.png" alt=""/>
+<div class="caption">
+Ai-Thinker Rd-03 pins</div></div>
+    <p >The Rd-03 has 5 pins on one edge, labelled on the antenna side. From the top of the picture:</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Rd-03   </th><th class="markdownTableHeadNone">ESP32-S3   </th><th class="markdownTableHeadNone">Note    </th></tr>
+<th class="markdownTableHeadNone">Pin   </th><th class="markdownTableHeadNone">Function   </th><th class="markdownTableHeadNone">Connect to (ESP32-S3)    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">OT1 (TX)   </td><td class="markdownTableBodyNone">GPIO 18 (<code>RADAR_RX_PIN</code>)   </td><td class="markdownTableBodyNone">data from the radar    </td></tr>
+<td class="markdownTableBodyNone"><b>OT2</b>   </td><td class="markdownTableBodyNone">Digital output: high or low according to the detection result   </td><td class="markdownTableBodyNone">an input pin, optional    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">RX   </td><td class="markdownTableBodyNone">GPIO 17 (<code>RADAR_TX_PIN</code>)   </td><td class="markdownTableBodyNone">commands to the radar    </td></tr>
+<td class="markdownTableBodyNone"><b>RX</b>   </td><td class="markdownTableBodyNone">UART receive: commands to the radar   </td><td class="markdownTableBodyNone">GPIO 17 (<code>RADAR_TX_PIN</code>)    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">3.3V   </td><td class="markdownTableBodyNone">3.3V   </td><td class="markdownTableBodyNone"><b>3.3 V only</b>    </td></tr>
+<td class="markdownTableBodyNone"><b>OT1</b>   </td><td class="markdownTableBodyNone">UART transmit: data from the radar   </td><td class="markdownTableBodyNone">GPIO 18 (<code>RADAR_RX_PIN</code>)    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">GND   </td><td class="markdownTableBodyNone">GND   </td><td class="markdownTableBodyNone"></td></tr>
+<td class="markdownTableBodyNone"><b>GND</b>   </td><td class="markdownTableBodyNone">Ground   </td><td class="markdownTableBodyNone">GND    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">OT2   </td><td class="markdownTableBodyNone">any input pin, optional   </td><td class="markdownTableBodyNone">high while someone is detected   </td></tr>
+<td class="markdownTableBodyNone"><b>3V3</b>   </td><td class="markdownTableBodyNone">Supply, <b>3.3 V only</b>   </td><td class="markdownTableBodyNone">3.3V   </td></tr>
 </table>
-<p >Any free pins can be used, also on the other ESP32 variants: change <code>RADAR_RX_PIN</code> and <code>RADAR_TX_PIN</code> at the top of the example.</p>
+<p >TX and RX are crossed: the transmit pin of the radar (<code>OT1</code>) goes to the receive pin of the ESP32, and the other way around. The library needs only these four wires; <code>OT2</code> can stay unconnected. The four pads on the back (3V3, CLK, DIO, GND) are not used: leave them unconnected.</p>
+<p >The examples use <code>Serial1</code> on GPIO 18 and 17 of the ESP32-S3-DevKitC-1. Any free pins can be used, also on the other ESP32 variants: change <code>RADAR_RX_PIN</code> and <code>RADAR_TX_PIN</code> at the top of the example.</p>
+<p >The Rd-03 is a <b>3.3 V</b> module, do not connect it to 5 V. Its signal pins work at 3.3 V too, so they connect to the ESP32 directly.</p>
 <p >The UART runs at <b>115200 baud, 8N1</b>; the Rd-03 has no command to change it. For Debug mode give the UART a large receive buffer, <b>before</b> <code>Serial1.begin()</code>:</p>
 <div class="fragment"><div class="line">Serial1.setRxBufferSize(4096);</div>
 <div class="line">Serial1.begin(115200, SERIAL_8N1, 18, 17);</div>
 </div><!-- fragment --><p ><a class="anchor" id="quick-start"></a> </p>
-<h1><a class="anchor" id="autotoc_md7"></a>
+<h1><a class="anchor" id="autotoc_md8"></a>
 Quick start</h1>
 <p >This sketch prints when someone arrives or leaves, and the distance while someone is there (the <code>basic_presence</code> example):</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;<a class="code" href="_ai-_thinker-_r_d-03_8h.html">Ai-Thinker-RD-03.h</a>&gt;</span></div>
@@ -181,16 +210,16 @@ Quick start</h1>
 <div class="line">    }</div>
 <div class="line">}</div>
 <div class="ttc" id="a_ai-_thinker-_r_d-03_8h_html"><div class="ttname"><a href="_ai-_thinker-_r_d-03_8h.html">Ai-Thinker-RD-03.h</a></div></div>
-<div class="ttc" id="aclass_ai_thinker___r_d__03_html"><div class="ttname"><a href="class_ai_thinker___r_d__03.html">AiThinker_RD_03</a></div><div class="ttdoc">The Rd-03 radar sensor, connected to a UART. One object per sensor, see begin() and read()</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.h:182</div></div>
-<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a25b8dbabff18314bb032bdbb0686b011"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a25b8dbabff18314bb032bdbb0686b011">AiThinker_RD_03::distance</a></div><div class="ttdeci">uint16_t distance() const</div><div class="ttdoc">Distance of the target in cm (Normal and Report mode)</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.cpp:277</div></div>
-<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a43633dbb2ec70c36c59b66db60303420"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a43633dbb2ec70c36c59b66db60303420">AiThinker_RD_03::setSystemMode</a></div><div class="ttdeci">bool setSystemMode(SystemMode mode)</div><div class="ttdoc">Sets the system mode: what the sensor sends (protocol 2.3.7)</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.cpp:422</div></div>
-<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a566e28995879898617c42f9ad0b535df"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a566e28995879898617c42f9ad0b535df">AiThinker_RD_03::read</a></div><div class="ttdeci">int read()</div><div class="ttdoc">Reads the data coming from the radar sensor</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.cpp:241</div></div>
-<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a5b9369ebd77192652a42a1293884e992"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a5b9369ebd77192652a42a1293884e992">AiThinker_RD_03::begin</a></div><div class="ttdeci">bool begin(Stream &amp;rStream)</div><div class="ttdoc">Associates the sensor with its UART</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.cpp:36</div></div>
-<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a82082ea792bcfcd7cae40a81fb989dc6"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a82082ea792bcfcd7cae40a81fb989dc6">AiThinker_RD_03::presence</a></div><div class="ttdeci">bool presence() const</div><div class="ttdoc">Is someone present (Normal and Report mode)</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.cpp:270</div></div>
-<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a98af56b6eca67bf141edebb2e706888a"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a98af56b6eca67bf141edebb2e706888a">AiThinker_RD_03::newData</a></div><div class="ttdeci">bool newData()</div><div class="ttdoc">Tells whether new data has been received since the last call</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.h:483</div></div>
-<div class="ttc" id="aclass_ai_thinker___r_d__03_html_ac51ef822afbe4cd537ca69f787bb044aa92bdc261b44b3eb79289cf2a3e8915bb"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#ac51ef822afbe4cd537ca69f787bb044aa92bdc261b44b3eb79289cf2a3e8915bb">AiThinker_RD_03::NORMAL_MODE</a></div><div class="ttdeci">@ NORMAL_MODE</div><div class="ttdoc">text lines &quot;ON&quot;, &quot;OFF&quot;, &quot;Range &lt;cm&gt;&quot; (factory default)</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.h:201</div></div>
+<div class="ttc" id="aclass_ai_thinker___r_d__03_html"><div class="ttname"><a href="class_ai_thinker___r_d__03.html">AiThinker_RD_03</a></div><div class="ttdoc">The Rd-03 radar sensor, connected to a UART. One object per sensor, see begin() and read()</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.h:194</div></div>
+<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a25b8dbabff18314bb032bdbb0686b011"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a25b8dbabff18314bb032bdbb0686b011">AiThinker_RD_03::distance</a></div><div class="ttdeci">uint16_t distance() const</div><div class="ttdoc">Distance of the target in cm (Normal and Report mode)</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.cpp:279</div></div>
+<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a43633dbb2ec70c36c59b66db60303420"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a43633dbb2ec70c36c59b66db60303420">AiThinker_RD_03::setSystemMode</a></div><div class="ttdeci">bool setSystemMode(SystemMode mode)</div><div class="ttdoc">Sets the system mode: what the sensor sends (protocol 2.3.7)</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.cpp:424</div></div>
+<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a566e28995879898617c42f9ad0b535df"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a566e28995879898617c42f9ad0b535df">AiThinker_RD_03::read</a></div><div class="ttdeci">int read()</div><div class="ttdoc">Reads the data coming from the radar sensor</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.cpp:243</div></div>
+<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a5b9369ebd77192652a42a1293884e992"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a5b9369ebd77192652a42a1293884e992">AiThinker_RD_03::begin</a></div><div class="ttdeci">bool begin(Stream &amp;rStream)</div><div class="ttdoc">Associates the sensor with its UART</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.cpp:38</div></div>
+<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a82082ea792bcfcd7cae40a81fb989dc6"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a82082ea792bcfcd7cae40a81fb989dc6">AiThinker_RD_03::presence</a></div><div class="ttdeci">bool presence() const</div><div class="ttdoc">Is someone present (Normal and Report mode)</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.cpp:272</div></div>
+<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a98af56b6eca67bf141edebb2e706888a"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a98af56b6eca67bf141edebb2e706888a">AiThinker_RD_03::newData</a></div><div class="ttdeci">bool newData()</div><div class="ttdoc">Tells whether new data has been received since the last call</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.h:495</div></div>
+<div class="ttc" id="aclass_ai_thinker___r_d__03_html_ac51ef822afbe4cd537ca69f787bb044aa92bdc261b44b3eb79289cf2a3e8915bb"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#ac51ef822afbe4cd537ca69f787bb044aa92bdc261b44b3eb79289cf2a3e8915bb">AiThinker_RD_03::NORMAL_MODE</a></div><div class="ttdeci">@ NORMAL_MODE</div><div class="ttdoc">text lines &quot;ON&quot;, &quot;OFF&quot;, &quot;Range &lt;cm&gt;&quot; (factory default)</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.h:213</div></div>
 </div><!-- fragment --><p >Open the serial monitor at 115200 baud and move in front of the radar. If nothing is printed, check that TX and RX are crossed. The <code>radar_menu</code> example checks the connection and what the module supports.</p>
-<h2><a class="anchor" id="autotoc_md8"></a>
+<h2><a class="anchor" id="autotoc_md9"></a>
 Report mode: the energy of every gate</h2>
 <p >In Report mode the radar also reports the energy in each of the 16 gates. This is the mode for choosing the thresholds:</p>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;<a class="code" href="_ai-_thinker-_r_d-03_8h.html">Ai-Thinker-RD-03.h</a>&gt;</span></div>
@@ -218,13 +247,13 @@ Report mode: the energy of every gate</h2>
 <div class="line">        Serial.printf(<span class="stringliteral">&quot; %.1f&quot;</span>, <a class="code hl_function" href="class_ai_thinker___r_d__03.html#a1796bd99033578dcf0b7789414dd60f9">AiThinker_RD_03::linearTodB</a>(radar.<a class="code hl_function" href="class_ai_thinker___r_d__03.html#ad11832f52c56180bb75d181341b63677">energyAtGate</a>(gate))); <span class="comment">// in dB</span></div>
 <div class="line">    Serial.println();</div>
 <div class="line">}</div>
-<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a1796bd99033578dcf0b7789414dd60f9"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a1796bd99033578dcf0b7789414dd60f9">AiThinker_RD_03::linearTodB</a></div><div class="ttdeci">static float linearTodB(uint32_t value)</div><div class="ttdoc">Converts a linear threshold of the sensor to dB: 10 lg(value)</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.cpp:537</div></div>
-<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a2b9d27f99923ef370a1a3c2a17064c99"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a2b9d27f99923ef370a1a3c2a17064c99">AiThinker_RD_03::dataMillis</a></div><div class="ttdeci">unsigned long dataMillis() const</div><div class="ttdoc">Returns the time (millis) when the last data was received (completed)</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.h:495</div></div>
-<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a63a38b39a0f413e3262c0cbe4a330fb5"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a63a38b39a0f413e3262c0cbe4a330fb5">AiThinker_RD_03::hasReportData</a></div><div class="ttdeci">bool hasReportData() const</div><div class="ttdoc">Is the last data a Report frame (energyAtGate() valid)</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.h:511</div></div>
-<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a86847e0aa2b593418633f5cf643c8bdc"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a86847e0aa2b593418633f5cf643c8bdc">AiThinker_RD_03::reportGates</a></div><div class="ttdeci">int reportGates() const</div><div class="ttdoc">Number of gates in the last Report frame (16 on the Rd-03)</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.cpp:284</div></div>
-<div class="ttc" id="aclass_ai_thinker___r_d__03_html_ac51ef822afbe4cd537ca69f787bb044aa22216b57f710551586ab8ebd9a653ef1"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#ac51ef822afbe4cd537ca69f787bb044aa22216b57f710551586ab8ebd9a653ef1">AiThinker_RD_03::REPORT_MODE</a></div><div class="ttdeci">@ REPORT_MODE</div><div class="ttdoc">Report frames: presence, distance and the energy of each gate.</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.h:200</div></div>
-<div class="ttc" id="aclass_ai_thinker___r_d__03_html_ad11832f52c56180bb75d181341b63677"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#ad11832f52c56180bb75d181341b63677">AiThinker_RD_03::energyAtGate</a></div><div class="ttdeci">uint16_t energyAtGate(int gate) const</div><div class="ttdoc">Energy of a distance gate (Report mode)</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.cpp:289</div></div>
-</div><!-- fragment --><h2><a class="anchor" id="autotoc_md9"></a>
+<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a1796bd99033578dcf0b7789414dd60f9"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a1796bd99033578dcf0b7789414dd60f9">AiThinker_RD_03::linearTodB</a></div><div class="ttdeci">static float linearTodB(uint32_t value)</div><div class="ttdoc">Converts a linear threshold of the sensor to dB: 10 lg(value)</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.cpp:539</div></div>
+<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a2b9d27f99923ef370a1a3c2a17064c99"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a2b9d27f99923ef370a1a3c2a17064c99">AiThinker_RD_03::dataMillis</a></div><div class="ttdeci">unsigned long dataMillis() const</div><div class="ttdoc">Returns the time (millis) when the last data was received (completed)</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.h:507</div></div>
+<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a63a38b39a0f413e3262c0cbe4a330fb5"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a63a38b39a0f413e3262c0cbe4a330fb5">AiThinker_RD_03::hasReportData</a></div><div class="ttdeci">bool hasReportData() const</div><div class="ttdoc">Is the last data a Report frame (energyAtGate() valid)</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.h:523</div></div>
+<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a86847e0aa2b593418633f5cf643c8bdc"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a86847e0aa2b593418633f5cf643c8bdc">AiThinker_RD_03::reportGates</a></div><div class="ttdeci">int reportGates() const</div><div class="ttdoc">Number of gates in the last Report frame (16 on the Rd-03)</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.cpp:286</div></div>
+<div class="ttc" id="aclass_ai_thinker___r_d__03_html_ac51ef822afbe4cd537ca69f787bb044aa22216b57f710551586ab8ebd9a653ef1"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#ac51ef822afbe4cd537ca69f787bb044aa22216b57f710551586ab8ebd9a653ef1">AiThinker_RD_03::REPORT_MODE</a></div><div class="ttdeci">@ REPORT_MODE</div><div class="ttdoc">Report frames: presence, distance and the energy of each gate.</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.h:212</div></div>
+<div class="ttc" id="aclass_ai_thinker___r_d__03_html_ad11832f52c56180bb75d181341b63677"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#ad11832f52c56180bb75d181341b63677">AiThinker_RD_03::energyAtGate</a></div><div class="ttdeci">uint16_t energyAtGate(int gate) const</div><div class="ttdoc">Energy of a distance gate (Report mode)</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.cpp:291</div></div>
+</div><!-- fragment --><h2><a class="anchor" id="autotoc_md10"></a>
 Changing and saving the settings</h2>
 <div class="fragment"><div class="line"><span class="preprocessor">#include &lt;<a class="code" href="_ai-_thinker-_r_d-03_8h.html">Ai-Thinker-RD-03.h</a>&gt;</span></div>
 <div class="line"> </div>
@@ -258,21 +287,21 @@ Changing and saving the settings</h2>
 <div class="line"><span class="keywordtype">void</span> loop()</div>
 <div class="line">{</div>
 <div class="line">}</div>
-<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a0494e82ef7bd50cf4e84d3c6656d218f"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a0494e82ef7bd50cf4e84d3c6656d218f">AiThinker_RD_03::enableConfigMode</a></div><div class="ttdeci">bool enableConfigMode(uint8_t attempts=3)</div><div class="ttdoc">Opens the command mode of the sensor</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.cpp:357</div></div>
-<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a0584aa59a30041b8c492aaf4f6450555"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a0584aa59a30041b8c492aaf4f6450555">AiThinker_RD_03::disableConfigMode</a></div><div class="ttdeci">bool disableConfigMode()</div><div class="ttdoc">Closes the command mode, the sensor detects and sends its data again</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.cpp:380</div></div>
-<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a4c9de0c13bbb630ea32c08becf498afa"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a4c9de0c13bbb630ea32c08becf498afa">AiThinker_RD_03::setTriggerThreshold</a></div><div class="ttdeci">bool setTriggerThreshold(uint8_t gate, uint32_t value)</div><div class="ttdoc">Sets the trigger threshold of a gate (the energy needed to report &quot;someone&quot;)</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.h:665</div></div>
-<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a62555e710c87d36be8101245cf06d69d"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a62555e710c87d36be8101245cf06d69d">AiThinker_RD_03::setMaxGate</a></div><div class="ttdeci">bool setMaxGate(uint8_t gate)</div><div class="ttdoc">Sets the maximum detection distance gate</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.h:638</div></div>
-<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a69ce37e6fc1ae0767539975665e3e401"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a69ce37e6fc1ae0767539975665e3e401">AiThinker_RD_03::saveParameters</a></div><div class="ttdeci">bool saveParameters()</div><div class="ttdoc">Saves all the current parameters, so that they are kept after power-off</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.cpp:440</div></div>
-<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a89d5c2fc57f4cea0714f8ef1df4aa24d"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a89d5c2fc57f4cea0714f8ef1df4aa24d">AiThinker_RD_03::dBToLinear</a></div><div class="ttdeci">static uint32_t dBToLinear(float dB)</div><div class="ttdoc">Converts a threshold in dB to the linear value of the sensor: 10^(dB / 10), as in protocol 2....</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.cpp:529</div></div>
-<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a93160d03146b2197375e731c4c09bf8a"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a93160d03146b2197375e731c4c09bf8a">AiThinker_RD_03::setDisappearDelay</a></div><div class="ttdeci">bool setDisappearDelay(uint16_t seconds)</div><div class="ttdoc">Sets the delay before the sensor reports &quot;no one&quot;</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.h:645</div></div>
-<div class="ttc" id="aclass_ai_thinker___r_d__03_html_aac9814ef01f004473af7ec43b27cd892"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#aac9814ef01f004473af7ec43b27cd892">AiThinker_RD_03::reqParameters</a></div><div class="ttdeci">bool reqParameters(RadarParameters &amp;parameters)</div><div class="ttdoc">Reads all the parameters in one command mode session (37 reads)</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.cpp:462</div></div>
-<div class="ttc" id="astruct_ai_thinker___r_d__03_1_1_radar_parameters_html"><div class="ttname"><a href="struct_ai_thinker___r_d__03_1_1_radar_parameters.html">AiThinker_RD_03::RadarParameters</a></div><div class="ttdoc">All the parameters of the sensor (see reqParameters())</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.h:393</div></div>
-<div class="ttc" id="astruct_ai_thinker___r_d__03_1_1_radar_parameters_html_a586f019cc8882e202778e4ccc7b83393"><div class="ttname"><a href="struct_ai_thinker___r_d__03_1_1_radar_parameters.html#a586f019cc8882e202778e4ccc7b83393">AiThinker_RD_03::RadarParameters::minGate</a></div><div class="ttdeci">uint32_t minGate</div><div class="ttdoc">minimum detection distance gate (0-15)</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.h:394</div></div>
-<div class="ttc" id="astruct_ai_thinker___r_d__03_1_1_radar_parameters_html_a73a4bc2df24637fa2fc209411993310b"><div class="ttname"><a href="struct_ai_thinker___r_d__03_1_1_radar_parameters.html#a73a4bc2df24637fa2fc209411993310b">AiThinker_RD_03::RadarParameters::disappearDelay</a></div><div class="ttdeci">uint32_t disappearDelay</div><div class="ttdoc">seconds before &quot;no one&quot;</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.h:398</div></div>
-<div class="ttc" id="astruct_ai_thinker___r_d__03_1_1_radar_parameters_html_ae9e6165440c133bb5f6fb5e2d5fa2835"><div class="ttname"><a href="struct_ai_thinker___r_d__03_1_1_radar_parameters.html#ae9e6165440c133bb5f6fb5e2d5fa2835">AiThinker_RD_03::RadarParameters::maxGate</a></div><div class="ttdeci">uint32_t maxGate</div><div class="ttdoc">maximum detection distance gate (0-15)</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.h:395</div></div>
+<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a0494e82ef7bd50cf4e84d3c6656d218f"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a0494e82ef7bd50cf4e84d3c6656d218f">AiThinker_RD_03::enableConfigMode</a></div><div class="ttdeci">bool enableConfigMode(uint8_t attempts=3)</div><div class="ttdoc">Opens the command mode of the sensor</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.cpp:359</div></div>
+<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a0584aa59a30041b8c492aaf4f6450555"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a0584aa59a30041b8c492aaf4f6450555">AiThinker_RD_03::disableConfigMode</a></div><div class="ttdeci">bool disableConfigMode()</div><div class="ttdoc">Closes the command mode, the sensor detects and sends its data again</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.cpp:382</div></div>
+<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a4c9de0c13bbb630ea32c08becf498afa"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a4c9de0c13bbb630ea32c08becf498afa">AiThinker_RD_03::setTriggerThreshold</a></div><div class="ttdeci">bool setTriggerThreshold(uint8_t gate, uint32_t value)</div><div class="ttdoc">Sets the trigger threshold of a gate (the energy needed to report &quot;someone&quot;)</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.h:677</div></div>
+<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a62555e710c87d36be8101245cf06d69d"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a62555e710c87d36be8101245cf06d69d">AiThinker_RD_03::setMaxGate</a></div><div class="ttdeci">bool setMaxGate(uint8_t gate)</div><div class="ttdoc">Sets the maximum detection distance gate</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.h:650</div></div>
+<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a69ce37e6fc1ae0767539975665e3e401"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a69ce37e6fc1ae0767539975665e3e401">AiThinker_RD_03::saveParameters</a></div><div class="ttdeci">bool saveParameters()</div><div class="ttdoc">Saves all the current parameters, so that they are kept after power-off</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.cpp:442</div></div>
+<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a89d5c2fc57f4cea0714f8ef1df4aa24d"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a89d5c2fc57f4cea0714f8ef1df4aa24d">AiThinker_RD_03::dBToLinear</a></div><div class="ttdeci">static uint32_t dBToLinear(float dB)</div><div class="ttdoc">Converts a threshold in dB to the linear value of the sensor: 10^(dB / 10), as in protocol 2....</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.cpp:531</div></div>
+<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a93160d03146b2197375e731c4c09bf8a"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a93160d03146b2197375e731c4c09bf8a">AiThinker_RD_03::setDisappearDelay</a></div><div class="ttdeci">bool setDisappearDelay(uint16_t seconds)</div><div class="ttdoc">Sets the delay before the sensor reports &quot;no one&quot;</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.h:657</div></div>
+<div class="ttc" id="aclass_ai_thinker___r_d__03_html_aac9814ef01f004473af7ec43b27cd892"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#aac9814ef01f004473af7ec43b27cd892">AiThinker_RD_03::reqParameters</a></div><div class="ttdeci">bool reqParameters(RadarParameters &amp;parameters)</div><div class="ttdoc">Reads all the parameters in one command mode session (37 reads)</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.cpp:464</div></div>
+<div class="ttc" id="astruct_ai_thinker___r_d__03_1_1_radar_parameters_html"><div class="ttname"><a href="struct_ai_thinker___r_d__03_1_1_radar_parameters.html">AiThinker_RD_03::RadarParameters</a></div><div class="ttdoc">All the parameters of the sensor (see reqParameters())</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.h:405</div></div>
+<div class="ttc" id="astruct_ai_thinker___r_d__03_1_1_radar_parameters_html_a586f019cc8882e202778e4ccc7b83393"><div class="ttname"><a href="struct_ai_thinker___r_d__03_1_1_radar_parameters.html#a586f019cc8882e202778e4ccc7b83393">AiThinker_RD_03::RadarParameters::minGate</a></div><div class="ttdeci">uint32_t minGate</div><div class="ttdoc">minimum detection distance gate (0-15)</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.h:406</div></div>
+<div class="ttc" id="astruct_ai_thinker___r_d__03_1_1_radar_parameters_html_a73a4bc2df24637fa2fc209411993310b"><div class="ttname"><a href="struct_ai_thinker___r_d__03_1_1_radar_parameters.html#a73a4bc2df24637fa2fc209411993310b">AiThinker_RD_03::RadarParameters::disappearDelay</a></div><div class="ttdeci">uint32_t disappearDelay</div><div class="ttdoc">seconds before &quot;no one&quot;</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.h:410</div></div>
+<div class="ttc" id="astruct_ai_thinker___r_d__03_1_1_radar_parameters_html_ae9e6165440c133bb5f6fb5e2d5fa2835"><div class="ttname"><a href="struct_ai_thinker___r_d__03_1_1_radar_parameters.html#ae9e6165440c133bb5f6fb5e2d5fa2835">AiThinker_RD_03::RadarParameters::maxGate</a></div><div class="ttdeci">uint32_t maxGate</div><div class="ttdoc">maximum detection distance gate (0-15)</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.h:407</div></div>
 </div><!-- fragment --><p >Without <code>saveParameters()</code> the radar forgets the changes when it is powered off. Saving writes its flash memory, so do not save at every start.</p>
 <p ><a class="anchor" id="examples"></a> </p>
-<h2><a class="anchor" id="autotoc_md10"></a>
+<h2><a class="anchor" id="autotoc_md11"></a>
 Examples</h2>
 <p >All the examples are made for the ESP32-S3 (radar on GPIO 18 / 17) and compile for the ESP32 too. Start with <code>radar_menu</code> if you have a new module, or with <code>radar_web</code> if you prefer a graphical interface.</p>
 <table class="markdownTable">
@@ -300,10 +329,14 @@ Examples</h2>
 <td class="markdownTableBodyNone"><code>soak_test</code>   </td><td class="markdownTableBodyNone">Test: counts lost and bad data over a longer time, in all three modes   </td></tr>
 </table>
 <p ><a class="anchor" id="web-interface"></a> </p>
-<h2><a class="anchor" id="autotoc_md11"></a>
+<h2><a class="anchor" id="autotoc_md12"></a>
 Web interface</h2>
-<p >The <code>radar_web</code> example turns the ESP32 into a small web server. Its page (shown at the top of this page) shows what the radar is reporting and configures the module, on a computer or on a phone:</p>
-<ul>
+<p >The <code>radar_web</code> example turns the ESP32 into a small web server. Its page shows what the radar is reporting and configures the module, on a computer or on a phone:</p>
+<div class="image">
+<img src="rd03web.png" alt=""/>
+<div class="caption">
+Web interface of the radar_web example</div></div>
+    <ul>
 <li><b>Distance gates:</b> in Report mode the bars are the energy in every gate, on a dB scale. Each gate has two handles, the trigger threshold (solid) and the hold threshold (dashed). Drag them or type the values, then press <em>Apply</em>. Only the changed thresholds are sent, and the page shows what the radar has stored.</li>
 <li><b>Range-Doppler map</b> in Debug mode: the strength of the reflections at each gate (across) and Doppler bin (up), with the strongest point marked:</li>
 </ul>
@@ -324,9 +357,9 @@ Range-Doppler map in the radar_web example</div></div>
 </ol>
 <p >As delivered, the page has no login and the own network has no password, so anyone nearby can change the settings of the radar. Set <code>PAGE_USER</code> and <code>PAGE_PASSWORD</code>, and <code>AP_PASSWORD</code> for the own network, to prevent that.</p>
 <p ><a class="anchor" id="how-it-works"></a> </p>
-<h1><a class="anchor" id="autotoc_md12"></a>
+<h1><a class="anchor" id="autotoc_md13"></a>
 How it works</h1>
-<h2><a class="anchor" id="autotoc_md13"></a>
+<h2><a class="anchor" id="autotoc_md14"></a>
 System modes</h2>
 <p >The radar sends its output in one of three modes, chosen with <code>setSystemMode()</code>. The rates were measured on the module:</p>
 <table class="markdownTable">
@@ -340,13 +373,43 @@ System modes</h2>
 <td class="markdownTableBodyNone"><code>DEBUG_MODE</code>   </td><td class="markdownTableBodyNone">1288-byte RDMaps: 20 Doppler bins x 16 gates   </td><td class="markdownTableBodyNone">4.7 per second, about 6 KB/s   </td><td class="markdownTableBodyNone"><code>doppler()</code>, <code>dopplerTable()</code>   </td></tr>
 </table>
 <p >The radar cannot be asked which mode it is in: <code>dataType()</code> tells what the last data was (<code>NORMAL_DATA</code>, <code>REPORT_DATA</code> or <code>DEBUG_DATA</code>). In Normal mode the <code>ON</code> line only sets the presence; the following <code>Range</code> line (or an <code>OFF</code> line) completes the data.</p>
-<h2><a class="anchor" id="autotoc_md14"></a>
-Reading</h2>
-<p ><code>read()</code> takes the bytes that have arrived into a circular buffer (2048 bytes, so that an RDMap fits), finds the frames and lines there and returns immediately. Every frame is checked: header, length, footer, and for an RDMap the trailer at its end. A damaged frame is dropped and the search goes on from its next byte, so a valid frame behind it is not lost. The last data and the last ACK frame have separate buffers, so the getters keep returning the last data while a configuration command runs.</p>
-<p ><code>newData()</code> returns <code>true</code> once for every new data (once for several, if more came in since the last call), so call it after <code>read()</code>. <code>dataMillis()</code> is the <code>millis()</code> at which the last data was completed. Do not use the return value of <code>read()</code> to detect data: a frame can also be completed from bytes taken earlier.</p>
-<p >In Debug mode the radar sends about 6 KB per second. Call <code>read()</code> often and give the UART a receive buffer of 4096 bytes, otherwise RDMaps are lost: they are recognised and dropped, nothing else breaks.</p>
-<p >If you do not need Debug mode, the build flag <code>RD03_DEBUG_FRAMES=0</code> leaves out the RDMap buffer and makes the ring 128 bytes (about 0.3 KB in total). The ring size can also be set with <code>RD03_RING_SIZE</code> (a power of 2). Build flags must be the same for the sketch and the library, see <a class="el" href="index.html#log-messages">Log messages</a>.</p>
 <h2><a class="anchor" id="autotoc_md15"></a>
+Reading</h2>
+<p ><code>read()</code> takes the bytes that have arrived into a circular buffer (2048 bytes by default, so that an RDMap fits, see <a class="el" href="index.html#memory">Memory use and Debug mode</a>), finds the frames and lines there and returns immediately. Every frame is checked: header, length, footer, and for an RDMap the trailer at its end. A damaged frame is dropped and the search goes on from its next byte, so a valid frame behind it is not lost. The last data and the last ACK frame have separate buffers, so the getters keep returning the last data while a configuration command runs.</p>
+<p ><code>newData()</code> returns <code>true</code> once for every new data (once for several, if more came in since the last call), so call it after <code>read()</code>. <code>dataMillis()</code> is the <code>millis()</code> at which the last data was completed. Do not use the return value of <code>read()</code> to detect data: a frame can also be completed from bytes taken earlier.</p>
+<p ><a class="anchor" id="memory"></a> </p>
+<h2><a class="anchor" id="autotoc_md16"></a>
+Memory use and Debug mode</h2>
+<p ><b>Only Debug mode needs large buffers.</b> An RDMap is 1288 bytes, and the radar sends about 6 KB of them per second. The Normal-mode lines (up to 13 bytes) and the Report frames (45 bytes) need very little. So the library has a build flag, <code>RD03_DEBUG_FRAMES</code>, that decides whether RDMaps can be received at all:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone"></th><th class="markdownTableHeadNone"><code>RD03_DEBUG_FRAMES=1</code> (default)   </th><th class="markdownTableHeadNone"><code>RD03_DEBUG_FRAMES=0</code>    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Data received   </td><td class="markdownTableBodyNone">Normal, Report and Debug mode   </td><td class="markdownTableBodyNone">Normal and Report mode; RDMaps are recognised and skipped    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Circular buffer for the received bytes (<code>RD03_RING_SIZE</code>)   </td><td class="markdownTableBodyNone">2048 bytes   </td><td class="markdownTableBodyNone">128 bytes    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Buffer for the last RDMap   </td><td class="markdownTableBodyNone">1288 bytes   </td><td class="markdownTableBodyNone">none    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Size of one <code><a class="el" href="class_ai_thinker___r_d__03.html" title="The Rd-03 radar sensor, connected to a UART. One object per sensor, see begin() and read()">AiThinker_RD_03</a></code> object   </td><td class="markdownTableBodyNone"><b>3516 bytes</b>   </td><td class="markdownTableBodyNone"><b>308 bytes</b>    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">RAM used by <code>basic_presence</code> on the ESP32-S3 (global variables)   </td><td class="markdownTableBodyNone">25520 bytes   </td><td class="markdownTableBodyNone">22320 bytes (3200 less)    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>hasMapData()</code>, <code>dopplerTable()</code>, <code>doppler()</code>   </td><td class="markdownTableBodyNone">the last RDMap   </td><td class="markdownTableBodyNone">always <code>false</code>, <code>nullptr</code>, <code>0</code>    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">UART receive buffer (<code>Serial1.setRxBufferSize()</code>)   </td><td class="markdownTableBodyNone">4096 bytes recommended   </td><td class="markdownTableBodyNone">the ESP32 default (256 bytes) is enough   </td></tr>
+</table>
+<p ><b>Keep the default if you use Debug mode</b>, or if you are not sure. In Debug mode also give the UART a large receive buffer, before <code>Serial1.begin()</code>, and call <code>read()</code> often, otherwise RDMaps are lost: they are recognised and dropped, nothing else breaks. The examples that use Debug mode (<code>debug_rdmap_dump</code>, <code>radar_menu</code>, <code>radar_web</code>, <code>soak_test</code>, <code>ack_timing</code>) do this.</p>
+<p ><b>Set <code>RD03_DEBUG_FRAMES=0</code> if you never use Debug mode</b> and want to save about 3.2 KB of RAM per radar, for example on a board with little memory or with several radars. Normal and Report mode work exactly the same.</p>
+<p ><code>RD03_RING_SIZE</code> sets the circular buffer directly: a power of 2, at least 128, and at least 2048 when RDMaps are received. A larger ring does not help against lost RDMaps; the UART receive buffer does.</p>
+<p ><b>How to set the flag.</b> It must be set for the whole build, so that the sketch and the library are compiled with the same value:</p>
+<ul>
+<li>arduino-cli: <code>--build-property "compiler.cpp.extra_flags=-DRD03_DEBUG_FRAMES=0"</code></li>
+<li>PlatformIO: <code>build_flags = -DRD03_DEBUG_FRAMES=0</code> in <code>platformio.ini</code></li>
+<li>Arduino IDE: it has no setting for build flags. Either change the default in <code><a class="el" href="_ai-_thinker-_r_d-03_8h.html">src/Ai-Thinker-RD-03.h</a></code> (<code>#define RD03_DEBUG_FRAMES 1</code> to <code>0</code>, this is lost when the library is updated), or add the line <code>compiler.cpp.extra_flags=-DRD03_DEBUG_FRAMES=0</code> to a file <code>platform.local.txt</code> next to <code>platform.txt</code> of the ESP32 board package (this applies to all your sketches for that board package).</li>
+</ul>
+<p ><b>Do not <code>#define</code> it in the sketch</b> before <code>#include &lt;<a class="el" href="_ai-_thinker-_r_d-03_8h.html">Ai-Thinker-RD-03.h</a>&gt;</code>. The library source is compiled separately, without your <code>#define</code>, so the sketch and the library would disagree on the size of the radar object and overwrite each other's memory. The same applies to <code>RD03_RING_SIZE</code>. (A <code>#define</code> of <code>RD03_LOG_LEVEL</code> in the sketch is harmless, but it has no effect on the messages of the library.)</p>
+<h2><a class="anchor" id="autotoc_md17"></a>
 Distance gates and thresholds</h2>
 <p >The range is divided into 16 gates of 70 cm, numbered 0 to 15: gate 3 covers 2.1 m to 2.8 m. The radar detects only between the minimum and the maximum gate (<code>setMinGate()</code>, <code>setMaxGate()</code>).</p>
 <p >Each gate has two thresholds:</p>
@@ -365,13 +428,13 @@ Distance gates and thresholds</h2>
 <td class="markdownTableBodyNone">Hold   </td><td class="markdownTableBodyNone">40000   </td><td class="markdownTableBodyNone">20000   </td><td class="markdownTableBodyNone">400   </td><td class="markdownTableBodyNone">300   </td><td class="markdownTableBodyNone">300   </td><td class="markdownTableBodyNone">200   </td><td class="markdownTableBodyNone">200   </td><td class="markdownTableBodyNone">150   </td><td class="markdownTableBodyNone">150   </td><td class="markdownTableBodyNone">100   </td><td class="markdownTableBodyNone">100   </td><td class="markdownTableBodyNone">100   </td><td class="markdownTableBodyNone">100   </td><td class="markdownTableBodyNone">100   </td><td class="markdownTableBodyNone">100   </td><td class="markdownTableBodyNone">100   </td></tr>
 </table>
 <p >Minimum gate 0, maximum gate 12, disappear delay 60 s, frames to detect 1, frames to disappear 10.</p>
-<h2><a class="anchor" id="autotoc_md16"></a>
+<h2><a class="anchor" id="autotoc_md18"></a>
 Command mode</h2>
 <p >The radar accepts commands only in command mode, and it does not detect while it is in it. It answers every command with an acknowledgement (ACK) frame.</p>
 <p >The configuration functions do this for you: they enter command mode, send the command, wait for the ACK and leave. To send several commands, call <code>enableConfigMode()</code> before and <code>disableConfigMode()</code> after them, as in the example above. That is faster: reading all 37 parameters with <code>reqParameters()</code> takes about 260 ms.</p>
 <p >These functions <b>block</b> until the ACK arrives or the timeout expires. Entering command mode is tried up to 3 times. In Debug mode the ACK comes only after the RDMap that is being sent; the library goes on reading the maps while it waits.</p>
 <p ><a class="anchor" id="saving"></a> </p>
-<h2><a class="anchor" id="autotoc_md17"></a>
+<h2><a class="anchor" id="autotoc_md19"></a>
 Saving the parameters</h2>
 <p >The protocol document mentions a "power-off save", with an extra pair (<code>0x002F</code>, <code>0x64</code>) appended to the set parameter command, but does not explain it. Tested on the module with power cycles (firmware v2.0.2):</p>
 <ul>
@@ -387,7 +450,7 @@ Saving the parameters</h2>
 </ul>
 <p >Saving writes the flash memory of the radar, so do not do it in every <code>setup()</code>.</p>
 <p ><a class="anchor" id="auto-threshold"></a> </p>
-<h2><a class="anchor" id="autotoc_md18"></a>
+<h2><a class="anchor" id="autotoc_md20"></a>
 Automatic threshold</h2>
 <p ><code>startAutoThreshold(trigger x 10, hold x 10)</code> makes the radar measure the empty area and set every threshold to a factor times what it measured, for example <code>startAutoThreshold(40, 15)</code> for the factors 4.0 and 1.5. What was found out on the module (firmware v2.0.2):</p>
 <ul>
@@ -398,7 +461,7 @@ Automatic threshold</h2>
 </ul>
 <p >Keep the area in front of the radar empty during the generation. The <code>auto_threshold</code> example keeps the old thresholds, so it can restore them.</p>
 <p ><a class="anchor" id="timing"></a> </p>
-<h2><a class="anchor" id="autotoc_md19"></a>
+<h2><a class="anchor" id="autotoc_md21"></a>
 Timing</h2>
 <p >Two settings control the timing of the commands:</p>
 <ul>
@@ -418,21 +481,22 @@ Timing</h2>
 </table>
 <p >So no pause between the commands is needed, and the timeout of 300 ms covers the slowest answers with a margin. A radar that does not answer at all costs 3 x 300 ms in <code>enableConfigMode()</code>. A 30-minute <code>soak_test</code> in all three modes lost no data and had no failed command.</p>
 <p ><a class="anchor" id="log-messages"></a> </p>
-<h2><a class="anchor" id="autotoc_md20"></a>
+<h2><a class="anchor" id="autotoc_md22"></a>
 Log messages</h2>
 <p >The library prints errors and warnings to <code>Serial</code>. Change it with <code>setLogger()</code>:</p>
 <div class="fragment"><div class="line">radar.<a class="code hl_function" href="class_ai_thinker___r_d__03.html#a931c71c3f26916033bdc868dcb2b8569">setLogger</a>(&amp;Serial2, <a class="code hl_enumvalue" href="class_ai_thinker___r_d__03.html#ade6af3e58454d6476b9209634924e12ca2eec9e358f67d7232627ce4bc8917962">AiThinker_RD_03::LOG_WARN</a>); <span class="comment">// to another port</span></div>
 <div class="line">radar.<a class="code hl_function" href="class_ai_thinker___r_d__03.html#a931c71c3f26916033bdc868dcb2b8569">setLogger</a>(<span class="keyword">nullptr</span>);                             <span class="comment">// off</span></div>
-<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a931c71c3f26916033bdc868dcb2b8569"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a931c71c3f26916033bdc868dcb2b8569">AiThinker_RD_03::setLogger</a></div><div class="ttdeci">void setLogger(Print *out, LogLevel level=LOG_WARN)</div><div class="ttdoc">Sets where the library's log messages go and how much is printed</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.h:452</div></div>
-<div class="ttc" id="aclass_ai_thinker___r_d__03_html_ade6af3e58454d6476b9209634924e12ca2eec9e358f67d7232627ce4bc8917962"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#ade6af3e58454d6476b9209634924e12ca2eec9e358f67d7232627ce4bc8917962">AiThinker_RD_03::LOG_WARN</a></div><div class="ttdeci">@ LOG_WARN</div><div class="ttdoc">also warnings</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.h:239</div></div>
+<div class="ttc" id="aclass_ai_thinker___r_d__03_html_a931c71c3f26916033bdc868dcb2b8569"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#a931c71c3f26916033bdc868dcb2b8569">AiThinker_RD_03::setLogger</a></div><div class="ttdeci">void setLogger(Print *out, LogLevel level=LOG_WARN)</div><div class="ttdoc">Sets where the library's log messages go and how much is printed</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.h:464</div></div>
+<div class="ttc" id="aclass_ai_thinker___r_d__03_html_ade6af3e58454d6476b9209634924e12ca2eec9e358f67d7232627ce4bc8917962"><div class="ttname"><a href="class_ai_thinker___r_d__03.html#ade6af3e58454d6476b9209634924e12ca2eec9e358f67d7232627ce4bc8917962">AiThinker_RD_03::LOG_WARN</a></div><div class="ttdeci">@ LOG_WARN</div><div class="ttdoc">also warnings</div><div class="ttdef"><b>Definition:</b> Ai-Thinker-RD-03.h:251</div></div>
 </div><!-- fragment --><p >More detailed messages, such as a hex dump of all the frames, have to be compiled in with the build flag <code>RD03_LOG_LEVEL</code> (default 2), for example <code>-DRD03_LOG_LEVEL=7</code>:</p>
 <ul>
 <li>arduino-cli: <code>--build-property "compiler.cpp.extra_flags=-DRD03_LOG_LEVEL=7"</code></li>
 <li>PlatformIO: <code>build_flags = -DRD03_LOG_LEVEL=7</code></li>
+<li>Arduino IDE: see <a class="el" href="index.html#memory">How to set the flag</a> in <em>Memory use and Debug mode</em></li>
 </ul>
 <p >The levels are described at the beginning of <a href="https://github.com/Gjorgjevikj/Ai-Thinker-RD-03/blob/main/src/Ai-Thinker-RD-03.h">Ai-Thinker-RD-03.h</a>.</p>
 <p ><a class="anchor" id="limitations"></a> </p>
-<h2><a class="anchor" id="autotoc_md21"></a>
+<h2><a class="anchor" id="autotoc_md23"></a>
 Limitations</h2>
 <ul>
 <li>Tested on the ESP32-S3 and the ESP32 only. The code does not depend on them, but it needs a little endian processor.</li>
@@ -441,10 +505,10 @@ Limitations</h2>
 <li>The firmware version (<code>0x0000</code>), the serial number (<code>0x0011</code>) and the frame counts (parameters <code>0x0002</code>, <code>0x0003</code>) are not in the protocol document. They answer on firmware v2.0.2, and <code>radar_menu</code> checks whether your module supports them.</li>
 </ul>
 <p ><a class="anchor" id="api-summary"></a> </p>
-<h1><a class="anchor" id="autotoc_md22"></a>
+<h1><a class="anchor" id="autotoc_md24"></a>
 API summary</h1>
 <p >All the types and constants belong to the class, for example <code><a class="el" href="class_ai_thinker___r_d__03.html#ac51ef822afbe4cd537ca69f787bb044aa22216b57f710551586ab8ebd9a653ef1" title="Report frames: presence, distance and the energy of each gate.">AiThinker_RD_03::REPORT_MODE</a></code>. The full description of every function is in <a href="https://github.com/Gjorgjevikj/Ai-Thinker-RD-03/blob/main/src/Ai-Thinker-RD-03.h">Ai-Thinker-RD-03.h</a> and in the Doxygen documentation in the <code>docs</code> folder (open <code>docs/index.html</code>).</p>
-<h2><a class="anchor" id="autotoc_md23"></a>
+<h2><a class="anchor" id="autotoc_md25"></a>
 Setup and reading</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -468,7 +532,7 @@ Setup and reading</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>unsigned long ackMillis()</code>   </td><td class="markdownTableBodyNone"><code>millis()</code> when the last ACK frame was received, 0 before the first   </td></tr>
 </table>
-<h2><a class="anchor" id="autotoc_md24"></a>
+<h2><a class="anchor" id="autotoc_md26"></a>
 Data</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -488,7 +552,7 @@ Data</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>GATES</code>, <code>DOPPLER_BINS</code>, <code>GATE_CM</code>   </td><td class="markdownTableBodyNone">16 gates, 20 Doppler bins, 70 cm per gate   </td></tr>
 </table>
-<h2><a class="anchor" id="autotoc_md25"></a>
+<h2><a class="anchor" id="autotoc_md27"></a>
 Configuration</h2>
 <p >The functions that return <code>bool</code> return <code>true</code> if the radar confirmed the command.</p>
 <table class="markdownTable">
@@ -527,7 +591,7 @@ Configuration</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>static uint32_t dBToLinear(float dB)</code>, <code>static float linearTodB(uint32_t value)</code>   </td><td class="markdownTableBodyNone">Convert the thresholds and energies   </td></tr>
 </table>
-<h2><a class="anchor" id="autotoc_md26"></a>
+<h2><a class="anchor" id="autotoc_md28"></a>
 Module</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -541,7 +605,7 @@ Module</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>uint16_t commandBufferSize()</code>   </td><td class="markdownTableBodyNone">Command buffer of the radar (32 bytes), known after entering command mode   </td></tr>
 </table>
-<h2><a class="anchor" id="autotoc_md27"></a>
+<h2><a class="anchor" id="autotoc_md29"></a>
 Library settings</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -557,7 +621,7 @@ Library settings</h2>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>AI_THINKER_RD_03_VERSION</code>   </td><td class="markdownTableBodyNone">The version of the library as text, <code>"1.0.0"</code>; also <code>_MAJOR</code>, <code>_MINOR</code>, <code>_PATCH</code> as numbers   </td></tr>
 </table>
-<h2><a class="anchor" id="autotoc_md28"></a>
+<h2><a class="anchor" id="autotoc_md30"></a>
 Debugging and low level</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -574,12 +638,12 @@ Debugging and low level</h2>
 <td class="markdownTableBodyNone"><code>uint16_t lastAckStatus()</code>   </td><td class="markdownTableBodyNone">Status of the last ACK: 0 success, 1 failure   </td></tr>
 </table>
 <p ><a class="anchor" id="tests"></a> </p>
-<h1><a class="anchor" id="autotoc_md29"></a>
+<h1><a class="anchor" id="autotoc_md31"></a>
 Tests</h1>
 <p >The <code>test</code> folder has 59 automated tests that run on a PC with a simulated radar, which answers with the ACKs recorded from the real module and saves the parameters the way the module does. Run them with <code>make -C test</code> (g++ is needed). They run in three builds: the default one, with all the log messages compiled in, and without the RDMap buffer (46 tests). The CI runs them and compiles all the examples for the ESP32-S3 and the ESP32 at every push.</p>
-<p >On the hardware, all the examples were run on an Rd-03 with firmware v2.0.2 and an ESP32-S3, except <code>persistence_check</code> (the same behaviour was tested with a separate sketch) and <code>radar_web</code>, which was tested in the browser against a simulated radar.</p>
+<p >On the hardware, all the examples were run on an Rd-03 with firmware v2.0.2 and an ESP32-S3.</p>
 <p ><a class="anchor" id="history-of-changes"></a> </p>
-<h1><a class="anchor" id="autotoc_md30"></a>
+<h1><a class="anchor" id="autotoc_md32"></a>
 History of changes</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -590,8 +654,9 @@ History of changes</h1>
 <td class="markdownTableBodyNone">0.7.0   </td><td class="markdownTableBodyNone">09.02.2024   </td><td class="markdownTableBodyNone">First version   </td></tr>
 </table>
 <p ><a class="anchor" id="license"></a> </p>
-<h1><a class="anchor" id="autotoc_md31"></a>
+<h1><a class="anchor" id="autotoc_md33"></a>
 License</h1>
+<p >Copyright (C) 2024-2026 Dejan Gjorgjevikj.</p>
 <p >Released under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU General Public License v3.0</a>, see the <a href="https://github.com/Gjorgjevikj/Ai-Thinker-RD-03/blob/main/LICENSE">LICENSE</a> file.</p>
 <p >This library is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. </p>
 </div></div><!-- PageDoc -->

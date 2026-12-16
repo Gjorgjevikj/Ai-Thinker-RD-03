@@ -24,6 +24,13 @@
     has not been tested; the sketch does not change the mode at the start, the page shows the mode of the data.
 
     Wiring (ESP32-S3-DevKitC-1): Rd-03 TX -> GPIO 18, Rd-03 RX -> GPIO 17, 3.3 V, GND.
+
+    Memory: this sketch uses Debug mode (RDMaps), so it needs RD03_DEBUG_FRAMES=1, the default, and a large UART
+    receive buffer (see "Memory use and Debug mode" in the README).
+
+    For the Ai-Thinker Rd-03 only: the Rd-03D, Rd-03E and Rd-03 V2 speak other protocols and are not supported.
+    Part of the Ai-Thinker-RD-03 library, https://github.com/Gjorgjevikj/Ai-Thinker-RD-03
+    Copyright (C) 2024-2026 Dejan Gjorgjevikj. Released under the GNU General Public License v3.0 (GPL-3.0), see the LICENSE file.
 */
 #include <WiFi.h>
 #include <ESPmDNS.h>
